@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eeebe2"><meta name="description" content="당신의 평범한 하루에 남는 보이지 않는 흔적. 90초의 인터랙티브 에세이.">
+<meta property="og:title" content="보이지 않는 영수증"><meta property="og:description" content="우리가 지불하는 것이 전부는 아니다.">
+<title>보이지 않는 영수증</title>
+<style>
+:root{--paper:#eeebe2;--ink:#242520;--dim:#62665e;--rust:#a14028;--green:#405b47;--line:#bcbab0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.035em}button,a,input{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-underline-offset:5px}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #aa6b3a;outline-offset:5px}button{touch-action:manipulation}.progress{height:3px;position:fixed;z-index:10;left:0;top:0;width:100%;background:#928e8133}.progress i{display:block;width:0;height:100%;background:#b75d43}.scene{min-height:100svh;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,72px) max(24px,calc((100vw - 840px)/2));padding-top:max(36px,env(safe-area-inset-top));padding-bottom:max(36px,env(safe-area-inset-bottom));gap:22px}.scene>*{width:100%;max-width:840px;margin-inline:auto}.scene h1,.scene h2,.scene p{margin-block:0}.scene h1{font-size:clamp(38px,8vw,78px);font-weight:750;line-height:1.12;letter-spacing:-.075em}.scene h2{font-size:clamp(32px,6.5vw,66px);font-weight:730;line-height:1.14;letter-spacing:-.065em}.scene p{font-size:clamp(16px,2.7vw,21px);line-height:1.65}.kicker{font-size:11px;letter-spacing:.17em;font-weight:650;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;color:var(--dim)}.hint{font-size:13px!important;color:var(--dim);line-height:1.5!important}.arrow{width:max-content;max-width:100%;border:0;background:none;border-bottom:1px solid currentColor;padding:10px 0;font-size:14px;margin:0!important;align-self:flex-start}.arrow:after{content:" ↓";padding-left:9px}.dark{background:#1c211e;color:#f2f0e8;--dim:#b8bdb4;--line:#626b60}.rust{color:var(--rust)}.dark .rust{color:#f2a482}.art{position:relative;width:100%;max-width:540px;align-self:center}.art svg{display:block;width:100%;height:auto;overflow:visible}.touchart{touch-action:pan-y;cursor:crosshair;user-select:none}.hero .art{max-width:520px}.hero-copy{max-width:620px}.hero h1{font-size:clamp(42px,9.5vw,84px)}.hero .hint{display:flex;gap:10px;align-items:center}.pulse{height:10px;width:10px;border:1px solid currentColor;border-radius:50%;display:inline-block;animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #a1402822}}.receipt-wrap{position:relative;max-width:420px;min-height:270px;padding:0 8px 15px}.receipt{background:#fffdf4;box-shadow:0 12px 30px #24252017;padding:24px 22px 20px;color:#2e302b;position:relative;clip-path:polygon(0 0,100% 0,100% 97%,97% 100%,94% 97%,91% 100%,88% 97%,85% 100%,82% 97%,79% 100%,76% 97%,73% 100%,70% 97%,67% 100%,64% 97%,61% 100%,58% 97%,55% 100%,52% 97%,49% 100%,46% 97%,43% 100%,40% 97%,37% 100%,34% 97%,31% 100%,28% 97%,25% 100%,22% 97%,19% 100%,16% 97%,13% 100%,10% 97%,7% 100%,4% 97%,0 100%);font-family:ui-monospace,"Malgun Gothic",monospace;font-size:13px;letter-spacing:-.04em}.receipt-head{text-align:center;font-size:17px;font-weight:700;letter-spacing:.2em}.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #c9c7bb}.receipt-row strong{font-size:12px;font-weight:600}.receipt-hidden{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s ease,opacity .35s ease}.receipt-hidden>div{overflow:hidden}.receipt-hidden.open{grid-template-rows:1fr;opacity:1}.receipt-pull{display:block;margin:12px auto 0;border:0;background:none;padding:12px;width:100%;border-top:1px solid #a7a69d;touch-action:none;font-size:13px}.receipt-pull:after{content:" ↓"}.receipt-pull:disabled{cursor:default;color:#61665d}.revealed{min-height:3em}.fact{border-left:2px solid currentColor;padding-left:16px;font-size:15px!important}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;font-size:13px;font-weight:600;color:#4a4d44}.flow b{font-weight:400;color:#888b80}.chartbox{max-width:520px;position:relative}.chartbox canvas{width:100%;height:clamp(190px,36svh,310px);display:block;border-bottom:1px solid #687268}.chartlabel{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin:8px 0 0}.rate-controls{display:flex;gap:8px;flex-wrap:wrap}.rate-controls button{background:transparent;border:1px solid #757e72;border-radius:0;padding:12px 16px;font-size:14px;flex:1;min-width:82px}.rate-controls button[aria-pressed=true]{background:#e6e6d8;color:#1c211e;border-color:#e6e6d8}.stat{display:flex;align-items:end;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}.stat strong{font-family:ui-monospace,monospace;font-size:clamp(34px,9vw,64px);font-weight:400;line-height:1;color:inherit;font-variant-numeric:tabular-nums}.range{width:100%;accent-color:#d9b092;cursor:pointer;min-height:36px}.mark{font-family:ui-monospace,monospace;letter-spacing:0;font-size:11px;color:var(--dim)}.spread{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.world-stat{font-size:clamp(60px,14vw,128px);font-weight:750;letter-spacing:-.1em;line-height:1}.world-stat small{font-size:.48em;letter-spacing:-.06em}.cases{display:grid;gap:0}.case{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:24px 0;border-top:1px solid var(--line);align-items:start}.case:last-child{border-bottom:1px solid var(--line)}.case .code{font-family:ui-monospace,monospace;font-size:38px;line-height:1;letter-spacing:-.09em;color:var(--green)}.case h3{font-size:19px;margin:0 0 8px;letter-spacing:-.05em}.case p{font-size:15px;line-height:1.6}.case a{font-size:13px;display:inline-block;margin-top:12px}.actions{display:grid;gap:0}.action{border:0;border-top:1px solid var(--line);background:none;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:18px 0;font-size:17px;gap:12px}.action:last-child{border-bottom:1px solid var(--line)}.action i{font-style:normal;border:1px solid var(--line);border-radius:50%;height:26px;width:26px;flex:none;display:grid;place-items:center}.action[aria-pressed=true] i{background:var(--green);color:white;border-color:var(--green)}.action[aria-pressed=true] i:before{content:"✓"}.share{display:flex;gap:16px;flex-wrap:wrap}.share button{border:1px solid var(--ink);padding:12px 18px;background:none;font-size:14px}.share button:first-child{background:var(--ink);color:var(--paper)}footer{margin-top:12px!important;border-top:1px solid var(--line);padding-top:22px}.brand{font-size:19px;font-weight:750;letter-spacing:-.06em}.sources summary{cursor:pointer;font-size:13px;margin-top:15px}.sources p,.sources li{font-size:13px!important;line-height:1.7!important}.sources ul{padding-left:20px}.sources a{overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fallback{font-size:14px}.scene:last-child{min-height:100svh}.quiet{font-weight:400}.inline-source{font-size:12px!important;color:var(--dim)}.interactive-caption{font-size:13px!important;min-height:2.8em}.scene:not(.hero) .kicker{border-top:1px solid var(--line);padding-top:9px}
+@media(max-width:480px){.scene{gap:16px;padding-inline:24px}.hero .art{max-height:42svh}.hero .art svg{max-height:42svh}.spread{grid-template-columns:1fr;gap:12px}.case{grid-template-columns:56px 1fr;gap:12px;padding:17px 0}.case .code{font-size:30px}.receipt-wrap{min-height:0}.receipt{padding:18px}.receipt-row{padding:7px 0}.scene h2{font-size:clamp(29px,7.8vw,42px)}.stat strong{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-snap-type:none}}
+@media(max-height:650px) and (max-width:700px){.scene{min-height:100svh;gap:12px}.hero .art svg{max-height:35svh}.hero h1{font-size:36px}.receipt-row{padding:5px 0}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<main>
+<section class="scene hero" id="start">
+<div class="kicker"><span>한 잔의 이야기</span><span>약 90초</span></div>
+<div class="art touchart" id="shadowArt" role="button" tabindex="0" aria-label="커피컵의 그림자 드러내기" aria-pressed="false">
+<svg viewBox="0 0 360 340" role="img" aria-label="커피컵 뒤로 공장과 운송수단의 그림자가 드러난다">
+<defs>
+<linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ded9cc"/><stop offset="1" stop-color="#f4f1e8"/></linearGradient>
+<linearGradient id="cup" x1="0" x2="1"><stop stop-color="#c5c4ba"/><stop offset=".35" stop-color="#fefcf4"/><stop offset="1" stop-color="#d5d2c8"/></linearGradient>
+<pattern id="papergrain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".3" fill="#655b42" opacity=".16"/><circle cx="5" cy="5" r=".2" fill="#655b42" opacity=".1"/></pattern>
+<clipPath id="shadowClip"><rect id="shadowReveal" x="0" y="0" width="30" height="340"/></clipPath>
+</defs>
+<rect width="360" height="340" rx="1" fill="url(#floor)"/><rect width="360" height="340" fill="url(#papergrain)"/>
+<path d="M102 270 L325 167 L355 210 L147 300Z" fill="#686256" opacity=".18"/>
+<g id="factory" clip-path="url(#shadowClip)" fill="#58574e" opacity=".82">
+<path d="M90 277 L194 180 L194 158 L217 158 L217 137 L244 137 L244 113 L268 113 L268 153 L288 143 L288 86 L303 86 L303 141 L320 132 L320 195 L343 195 L343 217 L136 297 Z"/>
+<path d="M190 180 L204 165 L204 126 L215 126 L215 167 L228 153 L228 89 L239 89 L239 157Z"/>
+<path d="M266 111 C250 97 269 83 257 70 C274 81 291 70 286 57 C302 73 296 91 275 104Z" opacity=".38"/>
+<path d="M298 83 C290 67 307 61 301 45 C328 60 315 72 311 83Z" opacity=".36"/>
+<g fill="#d8d5c9" opacity=".8"><path d="M248 169 L260 161 V177 L248 185Z"/><path d="M267 157 L279 149 V165 L267 173Z"/><path d="M288 185 L300 177 V193 L288 201Z"/></g>
+</g>
+<ellipse cx="125" cy="285" rx="58" ry="12" fill="#514e43" opacity=".21"/>
+<path d="M65 113 L182 113 L165 273 Q124 287 84 273 Z" fill="url(#cup)" stroke="#bbb7aa" stroke-width=".6"/>
+<path d="M76 171 Q124 178 172 171 L165 237 Q124 246 83 237Z" fill="#aa9373"/>
+<path d="M77 180 L170 180 M82 229 L166 229" stroke="#837157" stroke-width=".6" opacity=".55"/>
+<rect x="58" y="100" width="131" height="16" rx="5" fill="#343731"/><path d="M69 100 L75 91 H171 L181 100" fill="#474a42"/>
+<text x="125" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#564939" letter-spacing="3">COFFEE</text>
+<circle id="shadowDot" cx="224" cy="254" r="11" stroke="#7a6652" stroke-width="1" fill="none"/><circle cx="224" cy="254" r="2" fill="#7a6652"/>
+</svg>
+</div>
+<div class="hero-copy"><h1>이 커피 한 잔에<br>무엇이 숨어 있을까?</h1></div>
+<p class="hint" id="shadowHint" aria-live="polite"><span class="pulse"></span> 그림자를 터치하거나 옆으로 문질러 보세요.</p>
+<button class="arrow" data-next="receipt">그 안을 들여다보기</button>
+</section>
+<section class="scene" id="receipt">
+<div class="kicker"><span>01 / 비용</span><span>THE RECEIPT</span></div>
+<h2>영수증에 없는 것들.</h2>
+<div class="receipt-wrap">
+<div class="receipt">
+<div class="receipt-head">RECEIPT</div><div class="receipt-row"><span>아메리카노 × 1</span><strong>₩4,500</strong></div>
+<div class="receipt-row"><span>결제 완료</span><strong>₩4,500</strong></div>
+<div id="receiptParts">
+<div class="receipt-hidden"><div><div class="receipt-row"><span>원두 재배 · 비료 · 토지</span><strong>생산</strong></div></div></div>
+<div class="receipt-hidden"><div><div class="receipt-row"><span>가공 · 운송 · 로스팅</span><strong>이동</strong></div></div></div>
+<div class="receipt-hidden"><div><div class="receipt-row"><span>제조 · 포장 · 폐기</span><strong>사용 이후</strong></div></div></div>
+</div>
+<button id="pull" class="receipt-pull" aria-label="숨은 영수증 항목 펼치기">영수증을 아래로 당기기</button>
+</div>
+</div>
+<p id="receiptMessage" class="interactive-caption" aria-live="polite">우리가 보는 것은 결제 금액뿐입니다. 종이 아래에는 다른 이야기가 있습니다.</p>
+<div class="flow" aria-label="제품 수명주기"><span>생산</span><b>→</b><span>운송</span><b>→</b><span>소비</span><b>→</b><span>폐기</span></div>
+<p class="hint">이처럼 제품의 전 과정에서 환경에 영향이 발생할 수 있습니다. 금액과 항목은 개념 설명용 예시입니다.</p>
+<button class="arrow" data-next="accum">그 흔적이 계속 쌓인다면</button>
+</section>
+<section class="scene dark" id="accum">
+<div class="kicker"><span>02 / 축적</span><span>THE TRACE</span></div>
+<h2>덜 배출해도,<br>계속 쌓일 수 있다.</h2>
+<p class="hint">한 해를 움직여 보세요. 배출량을 바꾸면 앞으로 남는 흔적도 달라집니다.</p>
+<div class="chartbox">
+<div class="stat"><span>누적 순 CO₂ 배출<br><small>교육용 가상 단위</small></span><strong id="total">0</strong></div>
+<canvas id="particles" role="img" aria-label="누적 순배출량을 입자로 표현한 모형"></canvas>
+<div class="chartlabel"><span>배출의 흔적</span><span id="yearText">0년 경과</span></div>
+</div>
+<div class="rate-controls" aria-label="연간 순배출 설정"><button data-rate="8" aria-pressed="true">그대로 +8</button><button data-rate="3" aria-pressed="false">감축 +3</button><button data-rate="0" aria-pressed="false">순배출 0</button></div>
+<label class="sr-only" for="year">경과 연도</label><input class="range" id="year" type="range" min="0" max="20" value="0" step="1" aria-valuetext="0년">
+<div class="chartlabel"><span>지금</span><span>20년 후</span></div>
+<p id="accumMessage" class="interactive-caption" aria-live="polite">오른쪽으로 밀어 시간의 흐름을 경험해 보세요.</p>
+<p class="hint">입자는 누적 인위적 순 CO₂ 배출의 개념 모형입니다. 실제 관측량이나 대기 중 농도는 아닙니다. <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/" target="_blank" rel="noopener">IPCC AR6 WGI D.1.1</a></p>
+<button class="arrow" data-next="world">이 흔적은 어떤 영향을 남길까</button>
+</section>
+<section class="scene dark" id="world">
+<div class="kicker"><span>03 / 현실</span><span>THE SCALE</span></div>
+<div class="spread"><div class="world-stat rust">1.1<small>°C</small></div><p>산업화 이전과 비교해<br>2011~2020년 세계 평균 지표면 온도는 약 1.1°C 높았습니다.</p></div>
+<svg viewBox="0 0 360 120" role="img" aria-label="기온이 높아질수록 기후위험이 커지는 개념적 열 띠">
+<defs><linearGradient id="heat"><stop stop-color="#99aaa1"/><stop offset=".55" stop-color="#d5c3a6"/><stop offset="1" stop-color="#db7855"/></linearGradient></defs><rect x="0" y="28" width="360" height="48" fill="url(#heat)"/><path d="M158 13V89" stroke="#f2f0e8" stroke-width="2"/><text x="158" y="10" fill="#f2f0e8" text-anchor="middle" font-size="11">이미 달라진 세계</text><text x="0" y="105" fill="#b8bdb4" font-size="10">낮은 온난화 수준</text><text x="360" y="105" fill="#b8bdb4" text-anchor="end" font-size="10">높은 온난화 수준</text></svg>
+<h2>1도의 차이는<br>1도에서 끝나지 않는다.</h2>
+<p>온난화가 조금씩 더 진행될 때마다 폭염, 강수 변화 등 여러 기후위험은 커집니다. 지금의 배출을 줄이는 것이 중요한 이유입니다.</p>
+<p class="inline-source">출처: <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/" target="_blank" rel="noopener">IPCC AR6 종합보고서(2023), A.1·B.2</a>. 띠는 관측 그래프가 아닌 개념적 표현입니다.</p>
+<button class="arrow" data-next="response">이미 변하고 있는 세계</button>
+</section>
+<section class="scene" id="response">
+<div class="kicker"><span>04 / 변화</span><span>THE RESPONSE</span></div>
+<h2>혼자만의 문제는<br>아닙니다.</h2>
+<p>사람의 선택은 습관뿐 아니라 비용과 제도, 편리함에도 영향을 받습니다. 세계는 그 조건을 바꾸려 하고 있습니다.</p>
+<div class="cases">
+<div class="case"><div class="code">KR</div><div><h3>친환경 행동에 보상을 붙이다.</h3><p>한국의 탄소중립포인트 녹색생활실천은 참여 매장의 다회용컵 사용, 전자영수증 발급 등의 행동을 인센티브와 연결합니다.</p><a href="https://www.cpoint.or.kr/netzero/site/cntnts/CNTNTS_003.do" target="_blank" rel="noopener">참여 방법 확인 ↗</a></div></div>
+<div class="case"><div class="code">FR</div><div><h3>버리기 전에 고칠 수 있게.</h3><p>프랑스의 Repair Bonus는 인증 수선점에서 의류와 신발의 적격 수선 비용을 할인해 더 오래 사용하는 선택을 돕습니다.</p><a href="https://refashion.fr/en/repair-bonus" target="_blank" rel="noopener">제도 살펴보기 ↗</a></div></div>
+</div>
+<button class="arrow" data-next="end">그렇다면 나의 다음 선택은</button>
+</section>
+<section class="scene" id="end">
+<div class="kicker"><span>05 / 다음 선택</span><span>WHAT NEXT</span></div>
+<h2>같은 하루.<br><span class="rust">조금 다른 시선.</span></h2>
+<p>모든 것을 단번에 바꿀 필요는 없습니다. 다음에 마주할 선택 하나부터 바꿔보세요.</p>
+<div class="actions" aria-label="나의 실천 계획"><button class="action" aria-pressed="false"><span>다음 카페 방문에 이미 가진 컵을 챙기기</span><i></i></button><button class="action" aria-pressed="false"><span>새 옷을 사기 전에 수선하거나 재사용하기</span><i></i></button><button class="action" aria-pressed="false"><span>이동할 때 가능한 대중교통부터 확인하기</span><i></i></button></div>
+<p id="pledge" class="hint" aria-live="polite">할 수 있는 행동을 하나 선택해 보세요. 선택은 저장하거나 전송하지 않습니다.</p>
+<div class="share"><button id="share">이 경험 공유하기 ↗</button><button id="restart">처음으로 ↑</button></div>
+<p id="shareStatus" class="hint" aria-live="polite"></p>
+<footer><div class="brand">CrisisMate.</div><p class="hint">기후위기를 이해하고 함께 마주하기 위한 인터랙티브 프로젝트.</p>
+<details class="sources"><summary>작품 소개 및 출처</summary><p>제주대학교 2026년 2학기 기후위기와사회 — 탄소 배출 상쇄 모니터링 보고서의 사회적 확산 활동으로 제작한 탐색적 웹 에세이입니다. 실제 교육적 효과와 행동 변화는 아직 검증되지 않았습니다.</p><p>감축과 인증된 탄소 상쇄는 동일하지 않습니다. 이 작품의 행동 선택이나 입자는 상쇄량을 계산하거나 인증하지 않습니다.</p><ul><li><a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/">IPCC (2023), AR6 Synthesis Report, SPM.</a></li><li><a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/">IPCC (2021), AR6 WGI, SPM D.1.1.</a></li><li><a href="https://www.cpoint.or.kr/netzero/site/cntnts/CNTNTS_003.do">탄소중립포인트 녹색생활실천 참여방법.</a></li><li><a href="https://refashion.fr/en/repair-bonus">Refashion, Repair Bonus.</a></li><li><a href="https://doi.org/10.1037/0033-2909.116.1.75">Loewenstein (1994), The Psychology of Curiosity.</a></li><li><a href="https://doi.org/10.1177/1075547008329201">O'Neill &amp; Nicholson-Cole (2009), Fear Won't Do It.</a></li><li><a href="https://doi.org/10.1080/00461520.2014.965823">Chi &amp; Wylie (2014), The ICAP Framework.</a></li><li><a href="https://blog.cmiscm.com/?p=3216">김종민, Form Follows Function — 디자인 레퍼런스.</a></li></ul><p>시각적 은유와 능동적 탐색을 활용한 설계 가설이며, 학습 또는 행동 개선을 보장하지 않습니다.</p></details>
+</footer>
+</section>
+</main>
+<noscript><p class="fallback">상호작용을 즐기려면 JavaScript를 활성화해 주세요. 핵심 설명과 출처는 스크롤하여 읽을 수 있습니다.</p></noscript>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const moveTo=id=>document.getElementById(id).scrollIntoView({behavior:reduced?'instant':'smooth'});
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(b.closest('#start'))revealShadow(360);if(b.closest('#receipt'))openReceipt(3);moveTo(b.dataset.next)}));
+const art=$('#shadowArt'), shadow=$('#shadowReveal');let shown=30;
+function revealShadow(w){shown=Math.min(360,Math.max(shown,w));shadow.setAttribute('width',shown);if(shown>=330){art.setAttribute('aria-pressed','true');$('#shadowHint').textContent='한 잔의 뒤에는 생산과 운송의 흔적이 숨어 있습니다.';$('#shadowDot').setAttribute('opacity','0')}}
+art.addEventListener('pointerdown',e=>{revealShadow(Math.max(shown+90,(e.clientX-art.getBoundingClientRect().left)/art.clientWidth*360));});
+art.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){revealShadow((e.clientX-art.getBoundingClientRect().left)/art.clientWidth*360+70)}});
+art.addEventListener('click',()=>revealShadow(360));art.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();revealShadow(360)}});
+let opened=0, startY=null;const pull=$('#pull'),parts=$$('.receipt-hidden');
+function openReceipt(n){opened=Math.min(3,Math.max(opened,n));parts.forEach((p,i)=>p.classList.toggle('open',i<opened));pull.textContent=opened===3?'모든 항목을 펼쳤습니다':'조금 더 당겨보기';pull.disabled=opened===3;$('#receiptMessage').textContent=['우리가 보는 것은 결제 금액뿐입니다. 종이 아래에는 다른 이야기가 있습니다.','한 잔의 원료를 재배하는 과정에서도 에너지와 자원이 사용됩니다.','원료는 가공되고 이동합니다. 보이지 않는 과정은 소비 이전부터 시작됩니다.','가격표에 환경적 영향이 모두 드러나지는 않습니다. 이것이 우리가 놓치기 쉬운 전 과정입니다.'][opened]}
+pull.addEventListener('pointerdown',e=>{startY=e.clientY;pull.setPointerCapture(e.pointerId)});pull.addEventListener('pointermove',e=>{if(startY!==null&&e.clientY-startY>30){openReceipt(opened+1);startY=e.clientY}});pull.addEventListener('pointerup',()=>{startY=null});pull.addEventListener('pointercancel',()=>{startY=null});pull.addEventListener('click',()=>openReceipt(opened+1));
+const canvas=$('#particles'),ctx=canvas.getContext('2d'),range=$('#year');let rate=8,year=0,history=[],drawn=0,anim=0;
+function total(){return history.slice(0,year).reduce((a,b)=>a+b,0)}
+function draw(){if(!ctx)return;const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(r.width*d)||canvas.height!==Math.round(r.height*d)){canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d)}ctx.setTransform(d,0,0,d,0,0);const w=r.width,h=r.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#717a7060';ctx.lineWidth=1;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke()}const n=Math.round(drawn);const cols=20, gap=Math.min(w/cols,h/9), x0=(w-cols*gap)/2;for(let i=0;i<n;i++){const col=(i*7)%cols,row=Math.floor(i/cols);const x=x0+col*gap+gap/2,y=h-(row+0.6)*gap;ctx.beginPath();ctx.arc(x,y,Math.max(2,gap*.23),0,Math.PI*2);ctx.fillStyle=i%8===0?'#e5a181':'#c9d4c7';ctx.fill()}canvas.setAttribute('aria-label','누적 순배출량 '+total()+' 가상 단위의 입자 모형')}
+function animate(){cancelAnimationFrame(anim);const target=total();if(reduced){drawn=target;draw();return}const begin=drawn,t0=performance.now();function frame(t){const p=Math.min(1,(t-t0)/450);drawn=begin+(target-begin)*(1-Math.pow(1-p,3));draw();if(p<1)anim=requestAnimationFrame(frame)}anim=requestAnimationFrame(frame)}
+function update(){ $('#total').textContent=total();$('#yearText').textContent=year+'년 경과';range.setAttribute('aria-valuetext',year+'년 경과');$('#accumMessage').textContent=year===0?'오른쪽으로 밀어 시간의 흐름을 경험해 보세요.':rate===0?'순배출을 0으로 바꾸면 이후에는 누적량이 더 늘지 않습니다. 이미 배출한 양이 즉시 사라지지는 않습니다.':rate===3?'속도를 늦췄습니다. 그러나 순배출이 양수인 동안 누적량은 계속 증가합니다.':'같은 양이 해마다 더해집니다. 배출을 줄이는 선택을 해보세요.';animate()}
+range.addEventListener('input',()=>{const y=Number(range.value);if(y>year){for(let i=year;i<y;i++)history[i]=rate}else{history=history.slice(0,y)}year=y;update()});
+$$('[data-rate]').forEach(b=>b.addEventListener('click',()=>{rate=Number(b.dataset.rate);$$('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(year===20){year=0;history=[];range.value=0}update()}));
+if('ResizeObserver'in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener('resize',draw);draw();
+$$('.action').forEach(b=>b.addEventListener('click',()=>{const selected=b.getAttribute('aria-pressed')==='true';$$('.action').forEach(a=>a.setAttribute('aria-pressed','false'));if(!selected)b.setAttribute('aria-pressed','true');$('#pledge').textContent=selected?'할 수 있는 행동을 하나 선택해 보세요. 선택은 저장하거나 전송하지 않습니다.':'다음 선택의 순간, 오늘의 경험을 떠올려 보세요.'}));
+$('#share').addEventListener('click',async()=>{const url=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:'보이지 않는 영수증',text:'당신의 평범한 하루에 남는 흔적. 90초의 체험.',url});return}if(navigator.clipboard){await navigator.clipboard.writeText(url);$('#shareStatus').textContent='링크를 복사했습니다.'}else{$('#shareStatus').textContent=url}}catch(e){if(e.name!=='AbortError')$('#shareStatus').textContent=url}});
+$('#restart').addEventListener('click',()=>moveTo('start'));
+let ticking=false;window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%';ticking=false});ticking=true}},{passive:true});
+})();
+</script>
+</body></html>
