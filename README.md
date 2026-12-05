@@ -2,9 +2,9 @@
 
 제주대학교 2026학년도 2학기 **기후위기와사회(021801)** 수업의 **탄소 배출 상쇄 모니터링 보고서** 과제에서, 개인의 일상 속 기후행동을 주변으로 확산할 방법을 고민하며 제작한 모바일 인터랙티브 웹페이지입니다.
 
-## 보이지 않는 영수증
+## 고작 0.5도
 
-평범한 커피 한 잔에서 출발해 제품의 전 과정, 누적 CO₂ 배출과 순배출 0의 의미, 국내외 대응 사례를 순서대로 경험합니다. 김종민의 [Form Follows Function](https://blog.cmiscm.com/?p=3216)을 참고하여 움직임과 의미가 연결되도록 설계했습니다. 별도 설치, 로그인, 서버, 자체 사용자 추적 없이 스마트폰 브라우저에서 이용할 수 있습니다.
+두 개의 전면형 Canvas 아트워크와 그 의미를 해설하는 짧은 에디토리얼로 구성했습니다. 첫 작품은 IPCC AR6의 온난화 수준별 극한고온 발생 빈도를 빛나는 원과 동심선의 변화로 표현합니다. 두 번째 작품은 입자의 유입률과 누적량을 직접 바꾸며 순배출 감축과 순배출 0의 차이를 체험하도록 설계했습니다. 김종민의 [Form Follows Function / Surface Waves](https://blog.cmiscm.com/?p=3354)를 참고해 상호작용 자체가 개념을 전달하게 했습니다. 별도 설치, 로그인, 서버, 자체 사용자 추적 없이 이용할 수 있습니다.
 
 ### 설계 가설
 
@@ -15,6 +15,8 @@
 별도 의존성 없이 HTML/CSS/JavaScript/SVG/Canvas로 구현했습니다. `python -m http.server 8000` 실행 후 `http://localhost:8000`으로 접속하거나 Vercel의 정적 웹 배포를 이용합니다.
 
 ### 자료 및 설계 참고
+
+- [IPCC AR6 WGI Figure SPM.6](https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6/) — 1, 1.5, 2, 4°C에서 극한고온 빈도 중앙 추정치 2.8, 4.1, 5.6, 9.4회/10년
 
 - [IPCC AR6 WGI SPM, D.1.1](https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/) — 누적 인위적 CO₂ 배출과 온난화
 - [IPCC AR6 Synthesis Report SPM](https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/) — 기후위험과 대응
