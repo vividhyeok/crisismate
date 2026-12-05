@@ -1,203 +1,44 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eeebe2"><meta name="description" content="당신의 평범한 하루에 남는 보이지 않는 흔적. 90초의 인터랙티브 에세이.">
-<meta property="og:title" content="보이지 않는 영수증"><meta property="og:description" content="우리가 지불하는 것이 전부는 아니다.">
-<title>보이지 않는 영수증</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#131b23"><meta name="description" content="고작 0.5도. 손끝으로 발견하는 기후의 변화."><meta property="og:title" content="고작 0.5도"><title>고작 0.5도</title>
 <style>
-:root{--paper:#eeebe2;--ink:#242520;--dim:#62665e;--rust:#a14028;--green:#405b47;--line:#bcbab0}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:none}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.035em}button,a,input{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-underline-offset:5px}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #aa6b3a;outline-offset:5px}button{touch-action:manipulation}.progress{height:3px;position:fixed;z-index:10;left:0;top:0;width:100%;background:#928e8133}.progress i{display:block;width:0;height:100%;background:#b75d43}.scene{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,72px) max(24px,calc((100vw - 840px)/2));padding-top:max(36px,env(safe-area-inset-top));padding-bottom:max(36px,env(safe-area-inset-bottom));gap:22px}.scene>*{width:100%;max-width:840px;margin-inline:auto}.scene h1,.scene h2,.scene p{margin-block:0}.scene h1{font-size:clamp(38px,8vw,78px);font-weight:750;line-height:1.12;letter-spacing:-.075em}.scene h2{font-size:clamp(32px,6.5vw,66px);font-weight:730;line-height:1.14;letter-spacing:-.065em}.scene p{font-size:clamp(16px,2.7vw,21px);line-height:1.65}.kicker{font-size:11px;letter-spacing:.17em;font-weight:650;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;color:var(--dim)}.hint{font-size:13px!important;color:var(--dim);line-height:1.5!important}.arrow{width:max-content;max-width:100%;border:0;background:none;border-bottom:1px solid currentColor;padding:10px 0;font-size:14px;margin:0!important;align-self:flex-start}.arrow:after{content:" ↓";padding-left:9px}.dark{background:#1c211e;color:#f2f0e8;--dim:#b8bdb4;--line:#626b60}.rust{color:var(--rust)}.dark .rust{color:#f2a482}.art{position:relative;width:100%;max-width:540px;align-self:center}.art svg{display:block;width:100%;height:auto;overflow:visible}.touchart{touch-action:pan-y;cursor:crosshair;user-select:none}.hero .art{max-width:520px}.hero-copy{max-width:620px}.hero h1{font-size:clamp(42px,9.5vw,84px)}.hero .hint{display:flex;gap:10px;align-items:center}.pulse{height:10px;width:10px;border:1px solid currentColor;border-radius:50%;display:inline-block;animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #a1402822}}.receipt-wrap{position:relative;max-width:420px;min-height:270px;padding:0 8px 15px}.receipt{background:#fffdf4;box-shadow:0 12px 30px #24252017;padding:24px 22px 20px;color:#2e302b;position:relative;clip-path:polygon(0 0,100% 0,100% 97%,97% 100%,94% 97%,91% 100%,88% 97%,85% 100%,82% 97%,79% 100%,76% 97%,73% 100%,70% 97%,67% 100%,64% 97%,61% 100%,58% 97%,55% 100%,52% 97%,49% 100%,46% 97%,43% 100%,40% 97%,37% 100%,34% 97%,31% 100%,28% 97%,25% 100%,22% 97%,19% 100%,16% 97%,13% 100%,10% 97%,7% 100%,4% 97%,0 100%);font-family:ui-monospace,"Malgun Gothic",monospace;font-size:13px;letter-spacing:-.04em}.receipt-head{text-align:center;font-size:17px;font-weight:700;letter-spacing:.2em}.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #c9c7bb}.receipt-row strong{font-size:12px;font-weight:600}.receipt-hidden{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s ease,opacity .35s ease}.receipt-hidden>div{overflow:hidden}.receipt-hidden.open{grid-template-rows:1fr;opacity:1}.receipt-pull{display:block;margin:12px auto 0;border:0;background:none;padding:12px;width:100%;border-top:1px solid #a7a69d;touch-action:none;font-size:13px}.receipt-pull:after{content:" ↓"}.receipt-pull:disabled{cursor:default;color:#61665d}.revealed{min-height:3em}.fact{border-left:2px solid currentColor;padding-left:16px;font-size:15px!important}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;font-size:13px;font-weight:600;color:#4a4d44}.flow b{font-weight:400;color:#888b80}.chartbox{max-width:520px;position:relative}.chartbox canvas{width:100%;height:clamp(190px,36svh,310px);display:block;border-bottom:1px solid #687268}.chartlabel{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin:8px 0 0}.rate-controls{display:flex;gap:8px;flex-wrap:wrap}.rate-controls button{background:transparent;border:1px solid #757e72;border-radius:0;padding:12px 16px;font-size:14px;flex:1;min-width:82px}.rate-controls button[aria-pressed=true]{background:#e6e6d8;color:#1c211e;border-color:#e6e6d8}.stat{display:flex;align-items:end;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}.stat strong{font-family:ui-monospace,monospace;font-size:clamp(34px,9vw,64px);font-weight:400;line-height:1;color:inherit;font-variant-numeric:tabular-nums}.range{width:100%;accent-color:#d9b092;cursor:pointer;min-height:36px}.mark{font-family:ui-monospace,monospace;letter-spacing:0;font-size:11px;color:var(--dim)}.spread{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.world-stat{font-size:clamp(60px,14vw,128px);font-weight:750;letter-spacing:-.1em;line-height:1}.world-stat small{font-size:.48em;letter-spacing:-.06em}.cases{display:grid;gap:0}.case{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:24px 0;border-top:1px solid var(--line);align-items:start}.case:last-child{border-bottom:1px solid var(--line)}.case .code{font-family:ui-monospace,monospace;font-size:38px;line-height:1;letter-spacing:-.09em;color:var(--green)}.case h3{font-size:19px;margin:0 0 8px;letter-spacing:-.05em}.case p{font-size:15px;line-height:1.6}.case a{font-size:13px;display:inline-block;margin-top:12px}.actions{display:grid;gap:0}.action{border:0;border-top:1px solid var(--line);background:none;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:18px 0;font-size:17px;gap:12px}.action:last-child{border-bottom:1px solid var(--line)}.action i{font-style:normal;border:1px solid var(--line);border-radius:50%;height:26px;width:26px;flex:none;display:grid;place-items:center}.action[aria-pressed=true] i{background:var(--green);color:white;border-color:var(--green)}.action[aria-pressed=true] i:before{content:"✓"}.share{display:flex;gap:16px;flex-wrap:wrap}.share button{border:1px solid var(--ink);padding:12px 18px;background:none;font-size:14px}.share button:first-child{background:var(--ink);color:var(--paper)}footer{margin-top:12px!important;border-top:1px solid var(--line);padding-top:22px}.brand{font-size:19px;font-weight:750;letter-spacing:-.06em}.sources summary{cursor:pointer;font-size:13px;margin-top:15px}.sources p,.sources li{font-size:13px!important;line-height:1.7!important}.sources ul{padding-left:20px}.sources a{overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fallback{font-size:14px}.scene:last-child{min-height:100svh}.quiet{font-weight:400}.inline-source{font-size:12px!important;color:var(--dim)}.interactive-caption{font-size:13px!important;min-height:2.8em}.scene:not(.hero) .kicker{border-top:1px solid var(--line);padding-top:9px}
-@media(max-width:480px){.scene{gap:16px;padding-inline:24px}.hero .art{max-height:42svh}.hero .art svg{max-height:42svh}.spread{grid-template-columns:1fr;gap:12px}.case{grid-template-columns:56px 1fr;gap:12px;padding:17px 0}.case .code{font-size:30px}.receipt-wrap{min-height:0}.receipt{padding:18px}.receipt-row{padding:7px 0}.scene h2{font-size:clamp(29px,7.8vw,42px)}.stat strong{font-size:42px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-snap-type:none}}
-@media(max-height:650px) and (max-width:700px){.scene{min-height:100svh;gap:12px}.hero .art svg{max-height:35svh}.hero h1{font-size:36px}.receipt-row{padding:5px 0}}
-
-/* Native scrolling is the primary navigation; interactions are optional. */
-.arrow{min-height:44px;display:flex;align-items:center;gap:12px;font-weight:600}
-.scene h1,.scene h2{max-width:840px}
-.scene .kicker{letter-spacing:.12em}
-.hero .art{animation:appear .75s ease both}
-@keyframes appear{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-#shadowReveal{transition:width .5s cubic-bezier(.2,.8,.2,1)}
-#shadowDot{transition:opacity .3s}
-.receipt-pull{min-height:44px}
-@media(prefers-reduced-motion:reduce){#shadowReveal,#shadowDot{transition:none}}
-
-/* Clear mobile affordances, with no gesture training or navigation chrome. */
-body{letter-spacing:-.028em;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.scene{gap:clamp(16px,3vw,24px);padding-inline:max(22px,calc((100vw - 840px)/2))}
-.scene p{font-size:clamp(17px,2.7vw,21px);line-height:1.7}
-.hint,.interactive-caption{font-size:15px!important;line-height:1.6!important}
-.kicker{font-size:12px;letter-spacing:.07em}
-.inline-source,.sources p,.sources li{font-size:13px!important;line-height:1.7!important}
-.hero h1{font-size:clamp(33px,9.4vw,84px);line-height:1.17}
-.hero .art{max-height:none!important}
-.hero .art svg{max-height:min(40svh,340px);width:100%}
-.touchart{appearance:none;border:0;padding:0;background:none;text-align:left;cursor:pointer;touch-action:manipulation;display:block}
-.art-cta{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;background:var(--ink);color:#f8f5ed;font-size:16px;font-weight:700;padding:12px;transition:background .2s}
-.discovered .art-cta{background:#405b47}
-button:not(:disabled):active{opacity:.8}
-.arrow{width:100%;max-width:840px;min-height:50px;padding:12px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);justify-content:space-between;font-size:16px;margin-inline:auto!important}
-.arrow:after{font-size:21px;line-height:1;padding:0}
-.receipt{font-size:15px;letter-spacing:-.05em;clip-path:none;border-bottom:2px dashed #b5afa2}
-.receipt-row{gap:8px;align-items:center}
-.receipt-row strong{font-size:14px;flex-shrink:0}
-.receipt-head{font-size:18px}
-.receipt-pull{min-height:52px;background:var(--ink);color:#fffdf4;border:0;font-size:16px;font-weight:700;touch-action:manipulation;padding:12px}
-.receipt-pull:disabled{background:#e2e6db;color:#405b47}
-.receipt-pull:disabled:after{content:""}
-.flow,.chartlabel,.stat{font-size:14px}
-.stat small{font-size:13px}
-.chartbox canvas{height:clamp(158px,27svh,280px)}
-.choice-label{font-size:15px;font-weight:600;color:#e1e4da}
-.rate-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.rate-controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:76px;padding:10px 5px;background:#343c35;border:1px solid #a5b3a2;color:#f8f5ed;font-size:15px;font-weight:650}
-.rate-controls button small{font-size:17px;font-family:ui-monospace,monospace;font-weight:400;color:#f1bd9e}
-.rate-controls button:disabled{opacity:.6;cursor:default}
-.text-action{align-self:center;width:auto;min-height:44px;border:0;background:none;color:#e1e4da;text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:9px}
-.case h3{font-size:20px}.case p{font-size:16px}.case a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.action{min-height:64px;font-size:17px;padding:14px 0}.action i{width:30px;height:30px;border:1.5px solid #73776d}
-.share{gap:10px}.share button{font-size:16px;min-height:50px;flex:1}
-.sources summary{font-size:15px;min-height:44px;display:list-item;padding:12px 0}
-.sources li{margin:8px 0}
-@media(max-width:360px){.scene{padding-inline:18px}.scene h2{font-size:29px}.receipt-wrap{padding-inline:0}.receipt{padding:16px 12px}.receipt-row strong{font-size:13px}.rate-controls{gap:5px}.rate-controls button{font-size:14px;padding-inline:3px}.case{grid-template-columns:44px minmax(0,1fr);gap:10px}.share{flex-direction:column}.share button{width:100%}}
-@media(prefers-reduced-motion:reduce){.art-cta{transition:none}}
-</style>
-</head>
-<body>
-<div class="progress" aria-hidden="true"><i id="progress"></i></div>
-<main>
-<section class="scene hero" id="start">
-<div class="kicker"><span>한 잔의 이야기</span><span>약 90초</span></div>
-<button type="button" class="art touchart" id="shadowArt" aria-label="커피컵 뒤에 숨은 그림자 보기" aria-pressed="false">
-<svg viewBox="0 0 360 340" role="img" aria-label="커피컵 뒤로 공장과 운송수단의 그림자가 드러난다">
-<defs>
-<linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ded9cc"/><stop offset="1" stop-color="#f4f1e8"/></linearGradient>
-<linearGradient id="cup" x1="0" x2="1"><stop stop-color="#c5c4ba"/><stop offset=".35" stop-color="#fefcf4"/><stop offset="1" stop-color="#d5d2c8"/></linearGradient>
-<pattern id="papergrain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".3" fill="#655b42" opacity=".16"/><circle cx="5" cy="5" r=".2" fill="#655b42" opacity=".1"/></pattern>
-<clipPath id="shadowClip"><rect id="shadowReveal" x="0" y="0" width="235" height="340"/></clipPath>
-</defs>
-<rect width="360" height="340" rx="1" fill="url(#floor)"/><rect width="360" height="340" fill="url(#papergrain)"/>
-<path d="M102 270 L325 167 L355 210 L147 300Z" fill="#686256" opacity=".18"/>
-<g id="factory" clip-path="url(#shadowClip)" fill="#58574e" opacity=".82">
-<path d="M90 277 L194 180 L194 158 L217 158 L217 137 L244 137 L244 113 L268 113 L268 153 L288 143 L288 86 L303 86 L303 141 L320 132 L320 195 L343 195 L343 217 L136 297 Z"/>
-<path d="M190 180 L204 165 L204 126 L215 126 L215 167 L228 153 L228 89 L239 89 L239 157Z"/>
-<path d="M266 111 C250 97 269 83 257 70 C274 81 291 70 286 57 C302 73 296 91 275 104Z" opacity=".38"/>
-<path d="M298 83 C290 67 307 61 301 45 C328 60 315 72 311 83Z" opacity=".36"/>
-<g fill="#d8d5c9" opacity=".8"><path d="M248 169 L260 161 V177 L248 185Z"/><path d="M267 157 L279 149 V165 L267 173Z"/><path d="M288 185 L300 177 V193 L288 201Z"/></g>
-</g>
-<ellipse cx="125" cy="285" rx="58" ry="12" fill="#514e43" opacity=".21"/>
-<path d="M65 113 L182 113 L165 273 Q124 287 84 273 Z" fill="url(#cup)" stroke="#bbb7aa" stroke-width=".6"/>
-<path d="M76 171 Q124 178 172 171 L165 237 Q124 246 83 237Z" fill="#aa9373"/>
-<path d="M77 180 L170 180 M82 229 L166 229" stroke="#837157" stroke-width=".6" opacity=".55"/>
-<rect x="58" y="100" width="131" height="16" rx="5" fill="#343731"/><path d="M69 100 L75 91 H171 L181 100" fill="#474a42"/>
-<text x="125" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#564939" letter-spacing="3">COFFEE</text>
-<circle id="shadowDot" cx="224" cy="254" r="11" stroke="#7a6652" stroke-width="1" fill="none"/><circle cx="224" cy="254" r="2" fill="#7a6652"/>
-</svg><span class="art-cta" id="artCta"><span aria-hidden="true">◎</span> 그림자 눌러보기 <span aria-hidden="true">→</span></span>
-</button>
-<div class="hero-copy"><h1>이 커피 한 잔에<br>무엇이 숨어 있을까?</h1></div>
-<p class="hint" id="shadowHint" aria-live="polite">커피 한 잔 뒤에 숨은 이야기를 살펴보세요.</p>
-<button class="arrow" data-next="receipt">다음 · 보이지 않는 비용</button>
-</section>
-<section class="scene" id="receipt">
-<div class="kicker"><span>01 / 비용</span><span>THE RECEIPT</span></div>
-<h2>영수증에 없는 것들.</h2>
-<div class="receipt-wrap">
-<div class="receipt">
-<div class="receipt-head">RECEIPT</div><div class="receipt-row"><span>아메리카노 × 1</span><strong>₩4,500</strong></div>
-<div class="receipt-row"><span>결제 완료</span><strong>₩4,500</strong></div>
-<div id="receiptParts">
-<div class="receipt-hidden"><div><div class="receipt-row"><span>원두 재배 · 비료 · 토지</span><strong>생산</strong></div></div></div>
-<div class="receipt-hidden"><div><div class="receipt-row"><span>가공 · 운송 · 로스팅</span><strong>이동</strong></div></div></div>
-<div class="receipt-hidden"><div><div class="receipt-row"><span>제조 · 포장 · 폐기</span><strong>사용 이후</strong></div></div></div>
-</div>
-<button id="pull" class="receipt-pull" aria-expanded="false" aria-controls="receiptParts" aria-label="숨은 영수증 항목 모두 펼치기">숨은 비용 펼쳐 보기</button>
-</div>
-</div>
-<p id="receiptMessage" class="interactive-caption" aria-live="polite">우리가 보는 것은 결제 금액뿐입니다. 종이 아래에는 다른 이야기가 있습니다.</p>
-<div class="flow" aria-label="제품 수명주기"><span>생산</span><b>→</b><span>운송</span><b>→</b><span>소비</span><b>→</b><span>폐기</span></div>
-<p class="hint">이처럼 제품의 전 과정에서 환경에 영향이 발생할 수 있습니다. 금액과 항목은 개념 설명용 예시입니다.</p>
-<button class="arrow" data-next="accum">그 흔적이 계속 쌓인다면</button>
-</section>
-<section class="scene dark" id="accum">
-<div class="kicker"><span>02 / 축적</span><span>THE TRACE</span></div>
-<h2>덜 배출해도,<br>계속 쌓일 수 있다.</h2>
-<p>5년 동안 배출한 흔적이 남았습니다. 이제 앞으로의 5년을 선택해 보세요.</p>
-<div class="chartbox">
-<div class="stat"><span>누적 순 CO₂ 배출<br><small>교육용 가상 단위</small></span><strong id="total">40</strong></div>
-<canvas id="particles" role="img" aria-label="누적 순배출량을 입자로 표현한 모형"></canvas>
-<div class="chartlabel"><span>배출의 흔적</span><span id="yearText">5년 경과</span></div>
-</div>
-<div class="choice-label">앞으로 5년간의 배출량을 선택하세요.</div><div class="rate-controls" aria-label="다음 5년간 연간 순배출 선택"><button data-rate="8"><span>그대로 배출</span><small>+40</small></button><button data-rate="3"><span>배출 줄이기</span><small>+15</small></button><button data-rate="0"><span>순배출 0</span><small>+0</small></button></div><button id="resetModel" class="text-action">↺ 모형 다시 시작</button>
-<p id="accumMessage" class="interactive-caption" aria-live="polite">이미 배출한 양은 남아 있습니다. 앞으로 더해질 양을 선택해 보세요.</p>
-<p class="hint">덜 배출해도 양수인 한 누적량은 늘어납니다. 순배출이 0이 되면 더 늘어나지 않습니다. 입자는 누적 인위적 순 CO₂ 배출의 개념 모형입니다. 실제 관측량이나 대기 중 농도는 아닙니다. <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/" target="_blank" rel="noopener">IPCC AR6 WGI D.1.1</a></p>
-<button class="arrow" data-next="world">이 흔적은 어떤 영향을 남길까</button>
-</section>
-<section class="scene dark" id="world">
-<div class="kicker"><span>03 / 현실</span><span>THE SCALE</span></div>
-<div class="spread"><div class="world-stat rust">1.1<small>°C</small></div><p>산업화 이전과 비교해<br>2011~2020년 세계 평균 지표면 온도는 약 1.1°C 높았습니다.</p></div>
-<svg viewBox="0 0 360 120" role="img" aria-label="기온이 높아질수록 기후위험이 커지는 개념적 열 띠">
-<defs><linearGradient id="heat"><stop stop-color="#99aaa1"/><stop offset=".55" stop-color="#d5c3a6"/><stop offset="1" stop-color="#db7855"/></linearGradient></defs><rect x="0" y="28" width="360" height="48" fill="url(#heat)"/><path d="M158 13V89" stroke="#f2f0e8" stroke-width="2"/><text x="158" y="10" fill="#f2f0e8" text-anchor="middle" font-size="11">이미 달라진 세계</text><text x="0" y="105" fill="#b8bdb4" font-size="10">낮은 온난화 수준</text><text x="360" y="105" fill="#b8bdb4" text-anchor="end" font-size="10">높은 온난화 수준</text></svg>
-<h2>1도의 차이는<br>1도에서 끝나지 않는다.</h2>
-<p>온난화가 조금씩 더 진행될 때마다 폭염, 강수 변화 등 여러 기후위험은 커집니다. 지금의 배출을 줄이는 것이 중요한 이유입니다.</p>
-<p class="inline-source">출처: <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/" target="_blank" rel="noopener">IPCC AR6 종합보고서(2023), A.1·B.2</a>. 띠는 관측 그래프가 아닌 개념적 표현입니다.</p>
-<button class="arrow" data-next="response">이미 변하고 있는 세계</button>
-</section>
-<section class="scene" id="response">
-<div class="kicker"><span>04 / 변화</span><span>THE RESPONSE</span></div>
-<h2>혼자만의 문제는<br>아닙니다.</h2>
-<p>사람의 선택은 습관뿐 아니라 비용과 제도, 편리함에도 영향을 받습니다. 세계는 그 조건을 바꾸려 하고 있습니다.</p>
-<div class="cases">
-<div class="case"><div class="code">KR</div><div><h3>친환경 행동에 보상을 붙이다.</h3><p>한국의 탄소중립포인트 녹색생활실천은 참여 매장의 다회용컵 사용, 전자영수증 발급 등의 행동을 인센티브와 연결합니다.</p><a href="https://www.cpoint.or.kr/netzero/site/cntnts/CNTNTS_003.do" target="_blank" rel="noopener">참여 방법 확인 ↗</a></div></div>
-<div class="case"><div class="code">FR</div><div><h3>버리기 전에 고칠 수 있게.</h3><p>프랑스의 Repair Bonus는 인증 수선점에서 의류와 신발의 적격 수선 비용을 할인해 더 오래 사용하는 선택을 돕습니다.</p><a href="https://refashion.fr/en/repair-bonus" target="_blank" rel="noopener">제도 살펴보기 ↗</a></div></div>
-</div>
-<button class="arrow" data-next="end">그렇다면 나의 다음 선택은</button>
-</section>
-<section class="scene" id="end">
-<div class="kicker"><span>05 / 다음 선택</span><span>WHAT NEXT</span></div>
-<h2>같은 하루.<br><span class="rust">조금 다른 시선.</span></h2>
-<p>모든 것을 단번에 바꿀 필요는 없습니다. 다음에 마주할 선택 하나부터 바꿔보세요.</p>
-<div class="actions" aria-label="나의 실천 계획"><button class="action" aria-pressed="false"><span>다음 카페 방문에 이미 가진 컵을 챙기기</span><i></i></button><button class="action" aria-pressed="false"><span>새 옷을 사기 전에 수선하거나 재사용하기</span><i></i></button><button class="action" aria-pressed="false"><span>이동할 때 가능한 대중교통부터 확인하기</span><i></i></button></div>
-<p id="pledge" class="hint" aria-live="polite">할 수 있는 행동을 하나 선택해 보세요. 선택은 저장하거나 전송하지 않습니다.</p>
-<div class="share"><button id="share">이 경험 공유하기 ↗</button><button id="restart">처음으로 ↑</button></div>
-<p id="shareStatus" class="hint" aria-live="polite"></p>
-<footer><div class="brand">CrisisMate.</div><p class="hint">기후위기를 이해하고 함께 마주하기 위한 인터랙티브 프로젝트.</p>
-<details class="sources"><summary>작품 소개 및 출처</summary><p>제주대학교 2026년 2학기 기후위기와사회 — 탄소 배출 상쇄 모니터링 보고서의 사회적 확산 활동으로 제작한 탐색적 웹 에세이입니다. 실제 교육적 효과와 행동 변화는 아직 검증되지 않았습니다.</p><p>감축과 인증된 탄소 상쇄는 동일하지 않습니다. 이 작품의 행동 선택이나 입자는 상쇄량을 계산하거나 인증하지 않습니다.</p><ul><li><a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/">IPCC (2023), AR6 Synthesis Report, SPM.</a></li><li><a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/">IPCC (2021), AR6 WGI, SPM D.1.1.</a></li><li><a href="https://www.cpoint.or.kr/netzero/site/cntnts/CNTNTS_003.do">탄소중립포인트 녹색생활실천 참여방법.</a></li><li><a href="https://refashion.fr/en/repair-bonus">Refashion, Repair Bonus.</a></li><li><a href="https://doi.org/10.1037/0033-2909.116.1.75">Loewenstein (1994), The Psychology of Curiosity.</a></li><li><a href="https://doi.org/10.1177/1075547008329201">O'Neill &amp; Nicholson-Cole (2009), Fear Won't Do It.</a></li><li><a href="https://doi.org/10.1080/00461520.2014.965823">Chi &amp; Wylie (2014), The ICAP Framework.</a></li><li><a href="https://blog.cmiscm.com/?p=3216">김종민, Form Follows Function — 디자인 레퍼런스.</a></li></ul><p>시각적 은유와 능동적 탐색을 활용한 설계 가설이며, 학습 또는 행동 개선을 보장하지 않습니다.</p></details>
-</footer>
-</section>
-</main>
-<noscript><p class="fallback">상호작용을 즐기려면 JavaScript를 활성화해 주세요. 핵심 설명과 출처는 스크롤하여 읽을 수 있습니다.</p></noscript>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2efe6;color:#18292b;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}h1,h2,p{margin:0}h1,h2{font-weight:760;letter-spacing:-.075em;line-height:1.12}h1{font-size:clamp(48px,11vw,100px)}h2{font-size:clamp(35px,8vw,68px)}p{font-size:clamp(17px,2.5vw,21px);line-height:1.7}button,a,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ed965d;outline-offset:4px}button:active{filter:brightness(.85)}a{text-underline-offset:4px}.wrap{width:min(100%,760px);padding:0 24px;margin:auto}.scene{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:58px 0;gap:24px}.stack{display:grid;gap:22px}.small{font-size:14px;line-height:1.6;opacity:.82}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:700}.art{position:relative;isolation:isolate;min-height:100svh;background:#131b23;color:#fff2df;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:max(25px,env(safe-area-inset-top)) 24px max(25px,env(safe-area-inset-bottom));gap:20px}.art canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y}.art-top,.art-bottom{width:min(100%,760px);margin-inline:auto;position:relative}.art-top{pointer-events:none;text-shadow:0 2px 30px #101b24}.art-top p{margin-top:12px;font-size:17px}.art-bottom{display:grid;gap:12px}.art-bottom .small{text-shadow:0 2px 8px #101b24}.art-bottom .next{border-color:#c2cfcc70}.art-bottom .eyebrow{color:#f3d5b7}.metric{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.metric strong{font-size:clamp(64px,16vw,104px);line-height:.9;letter-spacing:-.09em;font-weight:600;font-variant-numeric:tabular-nums}.metric strong small{font-size:.4em;letter-spacing:-.03em}.metric span{font-size:15px;line-height:1.45;text-align:right}.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.controls.three{grid-template-columns:repeat(3,minmax(0,1fr))}.controls button{background:#13252bdb;border:1px solid #b8c7bca0;color:#f3ebda;min-height:54px;padding:10px 4px;font-size:16px;font-weight:650;backdrop-filter:blur(8px)}.controls button[aria-pressed=true]{background:#ffe1ab;color:#17272b;border-color:#ffe1ab}.controls button small{display:block;font-size:13px;margin-top:5px;font-weight:450}.next{width:100%;min-height:54px;padding:12px 0;border:0;border-top:1px solid #89968a;background:none;display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:650;text-align:left;gap:12px}.next b{font-size:24px;font-weight:400}.progress{position:fixed;z-index:10;top:0;left:0;width:100%;height:3px;pointer-events:none}.progress i{display:block;height:100%;background:#e88e61;width:0}.big{font-size:clamp(48px,13vw,96px);font-weight:740;letter-spacing:-.09em;line-height:1;color:#a63e28}.compare{display:grid;gap:14px}.comparison{display:grid;grid-template-columns:62px 1fr 55px;align-items:center;gap:9px;font-size:15px}.track{height:24px;background:#d9dbd0}.track i{display:block;height:100%;background:#be563c}.comparison strong{text-align:right;font-variant-numeric:tabular-nums}.case{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid #b9c1b6}.case b{font-size:29px;letter-spacing:-.08em;color:#41675b}.case h3{font-size:21px;line-height:1.3;margin:0 0 8px}.case p{font-size:17px}.case a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}.action{width:100%;min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 0;border:0;border-top:1px solid #b9c1b6;background:none;font-size:17px}.action:last-child{border-bottom:1px solid #b9c1b6}.action i{height:27px;width:27px;border-radius:50%;border:1.5px solid #527268;flex:none;display:grid;place-items:center;font-style:normal}.action[aria-pressed=true] i{background:#41675b;color:white}.action[aria-pressed=true] i:after{content:"✓"}.share{display:flex;gap:10px;flex-wrap:wrap}.share button{min-height:52px;padding:12px 18px;border:1px solid #18292b;background:none;font-size:16px;font-weight:650;flex:1}.share button:first-child{background:#18292b;color:white}.brand{font-size:24px;font-weight:750}footer{border-top:1px solid #b9c1b6;padding-top:22px}details{font-size:14px;line-height:1.65;margin-top:16px}details summary{min-height:44px;padding:10px 0;cursor:pointer;font-size:15px}details li{margin:8px 0}.art-tip{font-size:15px;font-weight:650;color:#f3dfcb}.dark-read{background:#dfe7df}.art .next{color:#fff2df}.art .small{opacity:1}.art-bottom{background:linear-gradient(0deg,#131b23d9,#131b2300);padding-top:12px}.art-top{background:linear-gradient(180deg,#131b23b0,#131b2300);padding-bottom:12px}
+@media(max-width:380px){.wrap,.art{padding-inline:18px}.scene{padding-block:44px}.stack{gap:17px}.controls button{font-size:15px;min-height:50px}.art h1{font-size:45px}.art h2{font-size:33px}.art-top p{font-size:16px}.art-bottom{gap:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div><main>
+<section class="art" id="start"><canvas id="heatArt" aria-hidden="true"></canvas><div class="art-top"><div class="eyebrow">01 / 온도의 차이</div><h1>고작<br>0.5도.</h1><p>온도를 조금씩 올려 보세요.</p></div><div class="art-bottom"><div class="metric"><strong id="temp">1.5<small>°C</small></strong><span>산업화 이전 대비<br>지구 평균 온난화</span></div><div class="controls" aria-label="온난화 수준"><button data-temp="1" aria-pressed="false">1°C</button><button data-temp="1.5" aria-pressed="true">1.5°C</button><button data-temp="2" aria-pressed="false">2°C</button><button data-temp="4" aria-pressed="false">4°C</button></div><p class="art-tip">온도를 선택하거나 작품 위를 좌우로 문질러 보세요.</p><button class="next" data-next="meaning">이 빛들은 무엇일까? <b>↓</b></button></div></section>
+<section class="scene" id="meaning"><div class="wrap stack"><div class="eyebrow">방금 본 장면의 의미</div><h2>기온은 조금.<br>극한고온은 훨씬 자주.</h2><p>빛나는 원 하나는 과거 10년에 한 번 발생하던 수준의 극한고온이 10년 동안 나타나는 평균 횟수 1회를 뜻합니다. 채워진 원의 비율도 그 횟수에 대응합니다.</p><div class="big">4.1 → 5.6</div><p>1.5°C에서 2°C로 온난화 수준이 커질 때, 해당 극한고온의 빈도 중앙 추정치는 10년당 4.1회에서 5.6회로 증가합니다.</p><div class="compare"><div class="comparison"><span>과거</span><div class="track"><i style="width:10%"></i></div><strong>1회</strong></div><div class="comparison"><span>1.5°C</span><div class="track"><i style="width:41%"></i></div><strong>4.1회</strong></div><div class="comparison"><span>2°C</span><div class="track"><i style="width:56%"></i></div><strong>5.6회</strong></div><div class="comparison"><span>4°C</span><div class="track"><i style="width:94%"></i></div><strong>9.4회</strong></div></div><p class="small">전 세계 육지 기준의 추정치이며, 특정 지역이나 정확한 발생 연도를 예측하는 그림은 아닙니다. <a href="https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6/">IPCC AR6 WGI Figure SPM.6 (2021)</a></p><button class="next" data-next="trace">그렇다면 온난화는 왜 이어질까? <b>↓</b></button></div></section>
+<section class="art" id="trace"><canvas id="inkArt" aria-hidden="true"></canvas><div class="art-top"><div class="eyebrow">02 / 쌓이는 흔적</div><h2>흐름을 줄여 보세요.</h2><p>지금 들어오는 입자의 양을 바꿔 보세요.</p></div><div class="art-bottom"><div class="metric"><strong id="stock">40</strong><span>누적 순배출<br>가상 단위</span></div><div class="controls three" aria-label="순배출량"><button data-rate="8" aria-pressed="true">그대로<small>+8 / 초</small></button><button data-rate="3" aria-pressed="false">줄이기<small>+3 / 초</small></button><button data-rate="0" aria-pressed="false">순배출 0<small>+0 / 초</small></button></div><p class="art-tip" id="inkHint">작품의 흐름을 직접 바꿔 보세요.</p><button id="reset" class="next">다시 시작 <b>↺</b></button><button class="next" data-next="carbonMeaning">왜 이전 흔적은 남아 있을까? <b>↓</b></button></div></section>
+<section class="scene dark-read" id="carbonMeaning"><div class="wrap stack"><div class="eyebrow">방금 본 장면의 의미</div><h2>덜 배출하는 것과<br>멈추는 것은 다릅니다.</h2><p>입자의 유입을 줄여도 이미 쌓인 입자는 남고, 새로운 입자는 계속 더해집니다. 순배출이 0일 때만 누적 순배출량의 증가가 멈춥니다.</p><p>CO₂에 의한 온난화는 누적 인위적 CO₂ 배출량과 거의 비례합니다. 그래서 단순히 배출을 줄이는 것에서 그치지 않고 순배출 0에 도달하는 것이 중요합니다.</p><p class="small">입자와 시간은 교육용 모형이며 실제 대기 중 CO₂ 농도나 배출량이 아닙니다. 다른 온실가스 감축도 필요합니다. <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/">IPCC AR6 WGI SPM D.1.1</a></p><button class="next" data-next="response">우리가 할 수 있는 일 <b>↓</b></button></div></section>
+<section class="scene" id="response"><div class="wrap stack"><div class="eyebrow">03 / 이미 변화하고 있는 세계</div><h2>개인의 선택을<br>바꾸는 사회.</h2><p>친환경적인 행동이 더 쉽고 자연스러운 선택이 되도록 제도를 바꾸는 움직임도 있습니다.</p><div><div class="case"><b>KR</b><div><h3>친환경 행동에 보상을 붙이다.</h3><p>한국의 탄소중립포인트 녹색생활실천은 참여 매장의 다회용컵 사용이나 전자영수증 발급 등에 인센티브를 제공합니다.</p><a href="https://www.cpoint.or.kr/netzero/main.do">참여 방법 ↗</a></div></div><div class="case"><b>FR</b><div><h3>버리기 전에 고치도록.</h3><p>프랑스의 Repair Bonus는 인증 수선점에서 적격 의류 및 신발 수선 비용을 할인합니다.</p><a href="https://refashion.fr/en/repair-bonus">제도 살펴보기 ↗</a></div></div></div><button class="next" data-next="end">나의 다음 선택 <b>↓</b></button></div></section>
+<section class="scene" id="end"><div class="wrap stack"><h2>같은 하루.<br>조금 다른 선택.</h2><p>오늘부터 할 수 있는 행동 하나를 골라 보세요.</p><div><button class="action" aria-pressed="false">다음 카페 방문에 이미 가진 컵을 챙기기<i></i></button><button class="action" aria-pressed="false">새 물건을 사기 전에 수선과 재사용을 고려하기<i></i></button><button class="action" aria-pressed="false">이동하기 전 대중교통 확인하기<i></i></button></div><p id="pledge" class="small" aria-live="polite">선택은 저장하거나 전송하지 않습니다.</p><div class="share"><button id="share">이 경험 공유하기 ↗</button><button id="restart">처음으로 ↑</button></div><p class="small" id="shareStatus" aria-live="polite"></p><footer><div class="brand">CrisisMate.</div><p class="small">기후위기를 이해하고 함께 마주하기 위한 인터랙티브 프로젝트.</p><details><summary>작품 소개 · 참고 자료</summary><p class="small">제주대학교 2026년 2학기 기후위기와사회 수업의 탄소 배출 상쇄 모니터링 보고서 과제에서 사회적 확산을 시도하기 위해 제작했습니다. 감축과 인증된 탄소 상쇄는 다르며, 본 작품은 상쇄량을 산정하지 않습니다. 교육 효과와 행동 변화는 아직 검증되지 않았습니다.</p><ul><li><a href="https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6/">IPCC AR6 WGI Figure SPM.6</a></li><li><a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/">IPCC AR6 WGI SPM D.1.1</a></li><li><a href="https://doi.org/10.1037/0033-2909.116.1.75">Loewenstein (1994), The Psychology of Curiosity</a></li><li><a href="https://doi.org/10.1177/1075547008329201">O'Neill &amp; Nicholson-Cole (2009), Fear Won't Do It</a></li><li><a href="https://doi.org/10.1080/00461520.2014.965823">Chi &amp; Wylie (2014), ICAP Framework</a></li><li><a href="https://blog.cmiscm.com/?p=3354">김종민, Form Follows Function / Surface Waves 작업 인터뷰</a></li></ul></details></footer></div></section>
+</main><noscript><p>상호작용을 즐기려면 JavaScript를 활성화하세요. 아래 설명은 그대로 읽을 수 있습니다.</p></noscript>
 <script>
 (()=>{'use strict';
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const moveTo=id=>document.getElementById(id).scrollIntoView({behavior:reduced?'instant':'smooth'});
-$$('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(b.closest('#start'))revealShadow(360);if(b.closest('#receipt'))openReceipt(3);moveTo(b.dataset.next)}));
-const art=$('#shadowArt'), shadow=$('#shadowReveal');let shown=235;
-function revealShadow(w){shown=Math.min(360,Math.max(shown,w));shadow.setAttribute('width',shown);if(shown>=330){art.setAttribute('aria-pressed','true');$('#shadowHint').textContent='한 잔의 뒤에는 생산과 운송의 흔적이 숨어 있습니다.';$('#shadowDot').setAttribute('opacity','0');$('#artCta').innerHTML='<span aria-hidden="true">✓</span> 숨은 그림자를 발견했습니다';art.classList.add('discovered')}}
-art.addEventListener('click',()=>revealShadow(360));
-let opened=0, startY=null;const pull=$('#pull'),parts=$$('.receipt-hidden');
-function openReceipt(n){opened=Math.min(3,Math.max(opened,n));parts.forEach((p,i)=>p.classList.toggle('open',i<opened));pull.textContent=opened===3?'✓ 숨은 비용을 확인했습니다':'숨은 비용 펼쳐 보기';pull.disabled=opened===3;pull.setAttribute('aria-expanded',String(opened===3));$('#receiptMessage').textContent=['우리가 보는 것은 결제 금액뿐입니다. 종이 아래에는 다른 이야기가 있습니다.','한 잔의 원료를 재배하는 과정에서도 에너지와 자원이 사용됩니다.','원료는 가공되고 이동합니다. 보이지 않는 과정은 소비 이전부터 시작됩니다.','가격표에 환경적 영향이 모두 드러나지는 않습니다. 이것이 우리가 놓치기 쉬운 전 과정입니다.'][opened]}
-pull.addEventListener('click',()=>openReceipt(3));
-const canvas=$('#particles'),ctx=canvas.getContext('2d');let rate=8,year=5,history=[8,8,8,8,8],drawn=40,anim=0;
-function total(){return history.slice(0,year).reduce((a,b)=>a+b,0)}
-function draw(){if(!ctx)return;const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(r.width*d)||canvas.height!==Math.round(r.height*d)){canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d)}ctx.setTransform(d,0,0,d,0,0);const w=r.width,h=r.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#717a7060';ctx.lineWidth=1;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke()}const n=Math.round(drawn);const cols=20, gap=Math.min(w/cols,h/9), x0=(w-cols*gap)/2;for(let i=0;i<n;i++){const col=(i*7)%cols,row=Math.floor(i/cols);const x=x0+col*gap+gap/2,y=h-(row+0.6)*gap;ctx.beginPath();ctx.arc(x,y,Math.max(2,gap*.23),0,Math.PI*2);ctx.fillStyle=i%8===0?'#e5a181':'#c9d4c7';ctx.fill()}canvas.setAttribute('aria-label','누적 순배출량 '+total()+' 가상 단위의 입자 모형')}
-function animate(){cancelAnimationFrame(anim);const target=total();if(reduced){drawn=target;draw();return}const begin=drawn,t0=performance.now();function frame(t){const p=Math.min(1,(t-t0)/450);drawn=begin+(target-begin)*(1-Math.pow(1-p,3));draw();if(p<1)anim=requestAnimationFrame(frame)}anim=requestAnimationFrame(frame)}
-function update(message){$('#total').textContent=total();$('#yearText').textContent=year+'년 경과';$('#accumMessage').textContent=message;$$('[data-rate]').forEach(b=>b.disabled=year>=20);$('.choice-label').textContent=year>=20?'20년이 지났습니다. 다시 체험하거나 아래로 이어가세요.':'앞으로 5년간의 배출량을 선택하세요.';animate()}
-$$('[data-rate]').forEach(b=>b.addEventListener('click',()=>{if(year>=20)return;rate=Number(b.dataset.rate);for(let i=0;i<5;i++)history.push(rate);year+=5;update(rate===0?'5년이 지났지만 새 흔적은 없습니다. 순배출이 0이면 누적 순배출량은 늘지 않습니다.':rate===3?'배출을 줄였습니다. 하지만 순배출이 양수인 동안은 계속 쌓입니다.':'5년 동안 40단위의 흔적이 더해졌습니다. 이번에는 배출을 줄여보세요.')}));
-$('#resetModel').addEventListener('click',()=>{year=5;history=[8,8,8,8,8];rate=8;update('이미 배출한 양은 남아 있습니다. 앞으로 더해질 양을 선택해 보세요.')});
-if('ResizeObserver'in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener('resize',draw);draw();
-$$('.action').forEach(b=>b.addEventListener('click',()=>{const selected=b.getAttribute('aria-pressed')==='true';$$('.action').forEach(a=>a.setAttribute('aria-pressed','false'));if(!selected)b.setAttribute('aria-pressed','true');$('#pledge').textContent=selected?'할 수 있는 행동을 하나 선택해 보세요. 선택은 저장하거나 전송하지 않습니다.':'다음 선택의 순간, 오늘의 경험을 떠올려 보세요.'}));
-$('#share').addEventListener('click',async()=>{const url=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:'보이지 않는 영수증',text:'당신의 평범한 하루에 남는 흔적. 90초의 체험.',url});return}if(navigator.clipboard){await navigator.clipboard.writeText(url);$('#shareStatus').textContent='링크를 복사했습니다.'}else{$('#shareStatus').textContent=url}}catch(e){if(e.name!=='AbortError')$('#shareStatus').textContent=url}});
-$('#restart').addEventListener('click',()=>moveTo('start'));
-// Scrolling through the story is sufficient: reveal hidden information even without a gesture.
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;
-  if(e.target.id==='receipt')revealShadow(360);
-  if(e.target.id==='accum')openReceipt(3);
- }},{threshold:.15});
- observer.observe($('#receipt'));observer.observe($('#accum'));
-}
-let ticking=false;window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%';ticking=false});ticking=true}},{passive:true});
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heat=$('#heatArt'),ink=$('#inkArt'),hc=heat.getContext('2d'),ic=ink.getContext('2d'),levels=[1,1.5,2,4],freq=[2.8,4.1,5.6,9.4];
+let target=4.1,shown=4.1,temp=1.5,rate=8,stock=40,last=0,heatOn=true,inkOn=false,shift=0,press=null;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function resize(c,ctx){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=r.width,h=r.height;if(w<1||h<1||!ctx)return null;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);return [w,h]}
+function paintHeat(t){const s=resize(heat,hc);if(!s)return;const [w,h]=s;hc.fillStyle='#131b23';hc.fillRect(0,0,w,h);const wide=w>650,cols=wide?5:2,rows=10/cols;const y0=h*.26,y1=h*.65,dx=w/cols,dy=(y1-y0)/rows,rad=Math.min(dx,dy)*.34;
+for(let i=0;i<10;i++){const x=(i%cols+.5)*dx,y=y0+(Math.floor(i/cols)+.5)*dy,f=clamp(shown-i,0,1);hc.strokeStyle='#53686a';hc.lineWidth=1;hc.beginPath();hc.arc(x,y,rad,0,Math.PI*2);hc.stroke();if(f<=0)continue;const phi=reduce?0:Math.sin(t*.0014+i*.8+shift);const glow=hc.createRadialGradient(x,y,0,x,y,rad*2.1);glow.addColorStop(0,'rgba(247,150,61,'+(.55*f)+')');glow.addColorStop(1,'rgba(247,83,27,0)');hc.fillStyle=glow;hc.fillRect(x-rad*2.1,y-rad*2.1,rad*4.2,rad*4.2);hc.save();hc.beginPath();hc.moveTo(x,y);hc.arc(x,y,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*f);hc.closePath();hc.clip();hc.fillStyle='#eaaa69';hc.fillRect(x-rad,y-rad,rad*2,rad*2);for(let j=0;j<8;j++){hc.beginPath();hc.strokeStyle=j%2?'#b34b2e':'#ffdb9b';hc.lineWidth=1.2;for(let k=0;k<=64;k++){const a=k/64*Math.PI*2,r=rad*(.12+j*.105)*(1+.09*Math.sin(a*5+phi+i));const xx=x+Math.cos(a)*r,yy=y+Math.sin(a)*r;k?hc.lineTo(xx,yy):hc.moveTo(xx,yy)}hc.stroke()}hc.restore();}}
+function choose(v){temp=v;target=freq[levels.indexOf(v)];$('#temp').innerHTML=v.toFixed(1)+'<small>°C</small>';$$('[data-temp]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.temp)===v)));if(reduce){shown=target;paintHeat(0)}}
+$$('[data-temp]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.temp))));
+heat.addEventListener('pointerdown',e=>{press={x:e.clientX,t:temp};shift=e.clientX*.02;});
+heat.addEventListener('pointermove',e=>{if(!press)return;const d=e.clientX-press.x;if(Math.abs(d)<22)return;const idx=clamp(levels.indexOf(press.t)+Math.round(d/75),0,3);choose(levels[idx]);shift=d*.03;});
+window.addEventListener('pointerup',()=>press=null);window.addEventListener('pointercancel',()=>press=null);
+function inkPaint(t){const s=resize(ink,ic);if(!s)return;const [w,h]=s;ic.fillStyle='#132628';ic.fillRect(0,0,w,h);const top=h*.24,bottom=h*.63,field=bottom-top;const count=Math.min(600,Math.floor(stock)),cols=Math.max(12,Math.floor(w/19)),gap=Math.min(w/cols,field/Math.max(12,Math.ceil(count/cols))),ox=(w-cols*gap)/2;
+for(let i=0;i<count;i++){const x=ox+(i%cols+.5)*gap,y=bottom-(Math.floor(i/cols)+.5)*gap;ic.beginPath();ic.arc(x,y,Math.max(1.8,gap*.32),0,Math.PI*2);ic.fillStyle=i<40?'#86b4a6':'#edb16f';ic.fill()}const n=rate?Math.max(3,rate*2):0;for(let i=0;i<n;i++){const f=reduce?.5:((t*.0003+i/n)%1),x=w*.5+Math.sin(i*2.4+f*3)*w*.08,y=top+f*Math.max(0,bottom-top-Math.ceil(count/cols)*gap);ic.beginPath();ic.arc(x,y,3,0,Math.PI*2);ic.fillStyle='rgba(237,177,111,'+(1-f*.5)+')';ic.fill()}ic.strokeStyle='#8ab3a155';ic.beginPath();ic.moveTo(0,bottom+3);ic.lineTo(w,bottom+3);ic.stroke()}
+function setRate(v){rate=v;$$('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rate)===v)));$('#inkHint').textContent=v===0?'유입이 멈췄지만 이전 입자는 남아 있습니다.':v===3?'유입은 줄었지만 입자는 계속 쌓입니다.':'새로운 입자가 계속 들어오고 있습니다.';if(reduce){stock=Math.min(600,stock+v*5);$('#stock').textContent=Math.floor(stock);inkPaint(0)}}
+$$('[data-rate]').forEach(b=>b.addEventListener('click',()=>setRate(Number(b.dataset.rate))));
+$('#reset').addEventListener('click',()=>{stock=40;$('#stock').textContent='40';setRate(0);if(reduce)inkPaint(0)});
+function frame(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;shown+=(target-shown)*.09;if(heatOn)paintHeat(t);if(inkOn){stock=Math.min(600,stock+rate*dt);$('#stock').textContent=Math.floor(stock);if(stock>=600&&rate){setRate(0);$('#inkHint').textContent='이 작품의 표시 한도에 도달했습니다. 다시 시작할 수 있습니다.'}inkPaint(t)}requestAnimationFrame(frame)}
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===heat)heatOn=e.isIntersecting;if(e.target===ink)inkOn=e.isIntersecting}));io.observe(heat);io.observe(ink)}else inkOn=true;
+if(reduce){paintHeat(0);inkPaint(0);window.addEventListener('resize',()=>{paintHeat(0);inkPaint(0)})}else requestAnimationFrame(frame);
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.next).scrollIntoView({behavior:reduce?'auto':'smooth'})));
+$$('.action').forEach(b=>b.addEventListener('click',()=>{const old=b.getAttribute('aria-pressed')==='true';$$('.action').forEach(x=>x.setAttribute('aria-pressed','false'));if(!old)b.setAttribute('aria-pressed','true');$('#pledge').textContent=old?'선택은 저장하거나 전송하지 않습니다.':'다음 선택의 순간, 이 경험을 떠올려 보세요.'}));
+$('#share').addEventListener('click',async()=>{const url=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'고작 0.5도',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);$('#shareStatus').textContent='링크를 복사했습니다.'}else $('#shareStatus').textContent=url}catch(e){if(e.name!=='AbortError')$('#shareStatus').textContent=url}});
+$('#restart').addEventListener('click',()=>document.getElementById('start').scrollIntoView({behavior:reduce?'auto':'smooth'}));
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(max>0?clamp(scrollY/max*100,0,100):0)+'%'},{passive:true});
 })();
-</script>
-</body></html>
+</script></body></html>
