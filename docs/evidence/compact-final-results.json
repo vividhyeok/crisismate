@@ -1,0 +1,148 @@
+[
+  {
+    "viewport": [
+      360,
+      800
+    ],
+    "renderer": "webgl",
+    "pointerTypes": [
+      "touch"
+    ],
+    "massBefore": 2159.44,
+    "massAfter": 2159.44,
+    "touchScrollPx": 341,
+    "metrics": {
+      "renderer": "webgl",
+      "frames": 690,
+      "elapsed": 11.7,
+      "strokes": 75,
+      "pigmentMass": 2159.44,
+      "revealed": true,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "pointerTypes": [
+        "touch"
+      ],
+      "renderScale": 1,
+      "touchPoints": 1,
+      "visibility": "visible"
+    },
+    "weave": {
+      "renderer": "webgl",
+      "frames": 420,
+      "strokes": 50,
+      "energy": 11325,
+      "elapsed": 6.9997666666666944,
+      "revealed": true,
+      "pointerTypes": [
+        "touch"
+      ],
+      "medianMs": 16.700000000000728,
+      "p95Ms": 16.799999999999272
+    },
+    "errors": [],
+    "durationSec": 24.2
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "renderer": "webgl",
+    "pointerTypes": [
+      "touch"
+    ],
+    "massBefore": 2168.92,
+    "massAfter": 2168.92,
+    "touchScrollPx": 362,
+    "metrics": {
+      "renderer": "webgl",
+      "frames": 780,
+      "elapsed": 13.1,
+      "strokes": 75,
+      "pigmentMass": 2168.92,
+      "revealed": true,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "pointerTypes": [
+        "touch"
+      ],
+      "renderScale": 1,
+      "touchPoints": 1,
+      "visibility": "visible"
+    },
+    "weave": {
+      "renderer": "webgl",
+      "frames": 420,
+      "strokes": 50,
+      "energy": 16898,
+      "elapsed": 6.999666666666704,
+      "revealed": true,
+      "pointerTypes": [
+        "touch"
+      ],
+      "medianMs": 16.69999999999709,
+      "p95Ms": 16.700000000000728
+    },
+    "errors": [],
+    "durationSec": 25.5
+  },
+  {
+    "viewport": [
+      430,
+      932
+    ],
+    "renderer": "webgl",
+    "pointerTypes": [
+      "touch"
+    ],
+    "massBefore": 2149.12,
+    "massAfter": 2149.12,
+    "touchScrollPx": 404,
+    "metrics": {
+      "renderer": "webgl",
+      "frames": 1020,
+      "elapsed": 17,
+      "strokes": 75,
+      "pigmentMass": 2149.12,
+      "revealed": true,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "pointerTypes": [
+        "touch"
+      ],
+      "renderScale": 1,
+      "touchPoints": 1,
+      "visibility": "visible"
+    },
+    "weave": {
+      "renderer": "webgl",
+      "frames": 420,
+      "strokes": 50,
+      "energy": 12453,
+      "elapsed": 6.999766666666695,
+      "revealed": true,
+      "pointerTypes": [
+        "touch"
+      ],
+      "medianMs": 16.700000000000728,
+      "p95Ms": 16.799999999999272
+    },
+    "errors": [],
+    "durationSec": 30.4
+  },
+  {
+    "reducedMotion": "ambient frame loop stopped",
+    "keyboard": "pigment deposited",
+    "errors": []
+  },
+  {
+    "contextRestoration": "passed without premature reveal",
+    "idleReveal": {
+      "elapsed": 14.016067333333279,
+      "reason": "elapsed"
+    },
+    "clipboardShare": "passed",
+    "errors": []
+  }
+]

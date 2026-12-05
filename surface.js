@@ -11,8 +11,8 @@
   let width = 1, height = 1, cols = 96, rows = 160, size = 0;
   let wave, velocity, pigment, nextPigment, pixels;
   let elapsed = 0, travel = 0, active = true, lastTime = 0, accumulator = 0;
-  let raf = 0, revealed = false, clock = 0, revealTime = 0;
-  let resolution = Math.min(devicePixelRatio || 1, 1.5);
+  let raf = 0, revealed = false, clock = 0, revealTime = 0, contextLostTimer = 0;
+  let resolution = Math.min(devicePixelRatio || 1, 1.25);
   const pointers = new Map();
   const keyboard = {x: .5, y: .45};
   // Bounded, local diagnostics for real-browser review. No network or persistence.
@@ -45,7 +45,8 @@
       float h=surface(p)+w*.25+ink*.47;
       float fold=h*16.;
       float ridge=.5+.5*sin(fold*6.2831853);
-      float fine=pow(ridge,24.);
+      float r2=ridge*ridge, r4=r2*r2, r8=r4*r4;
+      float fine=r8*r8*r8;
       float broad=.5+.5*sin(h*3.7+.9);
       vec3 deep=vec3(.025,.135,.15), jade=vec3(.14,.42,.39), light=vec3(.73,.81,.65);
       vec3 color=mix(deep,jade,smoothstep(.08,.85,broad));
@@ -56,18 +57,20 @@
       float warm=1.-exp(-ink*8.);
       vec3 copper=mix(vec3(.44,.16,.095),vec3(.98,.64,.36),lightSide*.8+fine*.2);
       color=mix(color,copper,warm*.87);
-      color+=pow(max(0.,lightSide-.45)/.55,18.)*vec3(.15,.2,.15)*(.25+broad*.45);
+      float spec=max(0.,lightSide-.45)/.55;
+      float s2=spec*spec, s4=s2*s2, s8=s4*s4;
+      color+=s8*s8*s2*vec3(.15,.2,.15)*(.25+broad*.45);
       float vignette=1.-.32*dot((st-.5)*vec2(.8,1.),(st-.5)*vec2(.8,1.));
       color*=vignette;
       color*=1.-reveal*.58*smoothstep(.48,.95,st.y);
-      float grain=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+      float grain=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
       color+=(grain-.5)*.014;
       gl_FragColor=vec4(color,1.);
     }`;
 
-  function reveal() {
+  function reveal(reason = 'elapsed') {
     if (revealed) return;
-    revealed = true; stats.revealed = true; revealTime = elapsed;
+    revealed = true; stats.revealed = true; stats.revealReason=reason; revealTime = elapsed;
     message.classList.add('visible');
     message.removeAttribute('aria-hidden');
     work.classList.add('awake');
@@ -105,6 +108,7 @@
   function resize() {
     const rect = canvas.getBoundingClientRect();
     width = rect.width; height = rect.height;
+    resolution=Math.min(resolution,Math.sqrt(520000/(width*height)));
     canvas.width = Math.round(width*resolution); canvas.height = Math.round(height*resolution);
     // Keep the simulation grid and memory on resize, including browser chrome changes.
     if (!size) {
@@ -180,11 +184,14 @@
   function frame(now) {
     raf=0;
     if (!gl || !active || document.hidden) { lastTime=0; return; }
-    const dt=lastTime?Math.min((now-lastTime)/1000,.075):1/60;
+    const wallDt=lastTime?(now-lastTime)/1000:1/60;
+    const dt=Math.min(wallDt,.075);
     if(lastTime) {stats.frameMs.push(Math.round((now-lastTime)*100)/100);if(stats.frameMs.length>600)stats.frameMs.shift();}
-    lastTime=now; elapsed+=dt;
+    // Editorial timing follows active wall time even when frames are slow.
+    // Only the physical integration is clamped; hidden/offscreen time is excluded.
+    lastTime=now; elapsed+=wallDt; stats.elapsed=elapsed;
     if (!reduced.matches) clock+=dt;
-    if(elapsed>=14 || (elapsed>=7 && travel>420) || reduced.matches) reveal();
+    if(elapsed>=14 || (elapsed>=7 && travel>420) || reduced.matches) reveal(reduced.matches?'reduced-motion':travel>420?'exploration':'elapsed');
     if(elapsed>8) work.classList.add('awake');
     accumulator+=dt;
     let steps=0;
@@ -192,7 +199,11 @@
     draw(); stats.frames++;
     if(stats.frames%30===0){
       const sorted=[...stats.frameMs].sort((a,b)=>a-b);
-      canvas.dataset.review=JSON.stringify({renderer:stats.renderer,frames:stats.frames,elapsed:Math.round(elapsed*10)/10,strokes:stats.strokes,pigmentMass:stats.pigmentMass,revealed,medianMs:sorted[Math.floor(sorted.length*.5)],p95Ms:sorted[Math.floor(sorted.length*.95)],pointerTypes:[...pointerTypes],renderScale:resolution,touchPoints:navigator.maxTouchPoints});
+      canvas.dataset.review=JSON.stringify({renderer:stats.renderer,frames:stats.frames,elapsed:Math.round(elapsed*10)/10,strokes:stats.strokes,pigmentMass:stats.pigmentMass,revealed,medianMs:sorted[Math.floor(sorted.length*.5)],p95Ms:sorted[Math.floor(sorted.length*.95)],pointerTypes:[...pointerTypes],renderScale:resolution,touchPoints:navigator.maxTouchPoints,visibility:document.visibilityState});
+      if(stats.frames%60===0 && resolution>.75){
+        const recent=stats.frameMs.slice(-60).sort((a,b)=>a-b);
+        if(recent[Math.floor(recent.length*.5)]>26){resolution=Math.max(.75,resolution*.8);resize();}
+      }
     }
     if(!reduced.matches)raf=requestAnimationFrame(frame);
   }
@@ -219,14 +230,20 @@
     keyboard.x=clamp(keyboard.x,.02,.98); keyboard.y=clamp(keyboard.y,.02,.84);
     if(e.key===' ')deposit(keyboard.x,keyboard.y,0,0,.25);else stroke(old,keyboard); resume();
   });
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;work.classList.add('fallback');reveal();stats.renderer='context-lost';});
-  canvas.addEventListener('webglcontextrestored',()=>{if(initGL()){resize();work.classList.remove('fallback');resume();}});
+  canvas.addEventListener('webglcontextlost',e=>{
+    e.preventDefault();gl=null;work.classList.add('fallback');stats.renderer='context-lost';
+    clearTimeout(contextLostTimer);contextLostTimer=setTimeout(()=>{if(!gl)reveal('context-lost');},1500);
+  });
+  canvas.addEventListener('webglcontextrestored',()=>{
+    clearTimeout(contextLostTimer);
+    if(initGL()){resize();work.classList.remove('fallback');resume();}
+  });
   new ResizeObserver(resize).observe(work);
   new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(!active)pointers.clear();resume();},{threshold:0}).observe(work);
   document.addEventListener('visibilitychange',()=>{pointers.clear();resume();});
-  reduced.addEventListener('change',()=>{if(reduced.matches)reveal();resume();});
-  try {if(initGL()){resize();resume();}else{work.classList.add('fallback');stats.renderer='static-fallback';reveal();}}
-  catch(error){console.error('Surface renderer:',error);gl=null;work.classList.add('fallback');stats.renderer='static-fallback';reveal();}
+  reduced.addEventListener('change',()=>{if(reduced.matches)reveal('reduced-motion');resume();});
+  try {if(initGL()){resize();resume();}else{work.classList.add('fallback');stats.renderer='static-fallback';reveal('webgl-unavailable');}}
+  catch(error){console.error('Surface renderer:',error);gl=null;work.classList.add('fallback');stats.renderer='static-fallback';reveal('renderer-error');}
 
   document.querySelector('#share').addEventListener('click',async()=>{
     const status=document.querySelector('#shareStatus'),url=location.origin+location.pathname;
