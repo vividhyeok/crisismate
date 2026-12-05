@@ -22,6 +22,46 @@
 #shadowDot{transition:opacity .3s}
 .receipt-pull{min-height:44px}
 @media(prefers-reduced-motion:reduce){#shadowReveal,#shadowDot{transition:none}}
+
+/* Clear mobile affordances, with no gesture training or navigation chrome. */
+body{letter-spacing:-.028em;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.scene{gap:clamp(16px,3vw,24px);padding-inline:max(22px,calc((100vw - 840px)/2))}
+.scene p{font-size:clamp(17px,2.7vw,21px);line-height:1.7}
+.hint,.interactive-caption{font-size:15px!important;line-height:1.6!important}
+.kicker{font-size:12px;letter-spacing:.07em}
+.inline-source,.sources p,.sources li{font-size:13px!important;line-height:1.7!important}
+.hero h1{font-size:clamp(33px,9.4vw,84px);line-height:1.17}
+.hero .art{max-height:none!important}
+.hero .art svg{max-height:min(40svh,340px);width:100%}
+.touchart{appearance:none;border:0;padding:0;background:none;text-align:left;cursor:pointer;touch-action:manipulation;display:block}
+.art-cta{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;background:var(--ink);color:#f8f5ed;font-size:16px;font-weight:700;padding:12px;transition:background .2s}
+.discovered .art-cta{background:#405b47}
+button:not(:disabled):active{opacity:.8}
+.arrow{width:100%;max-width:840px;min-height:50px;padding:12px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);justify-content:space-between;font-size:16px;margin-inline:auto!important}
+.arrow:after{font-size:21px;line-height:1;padding:0}
+.receipt{font-size:15px;letter-spacing:-.05em;clip-path:none;border-bottom:2px dashed #b5afa2}
+.receipt-row{gap:8px;align-items:center}
+.receipt-row strong{font-size:14px;flex-shrink:0}
+.receipt-head{font-size:18px}
+.receipt-pull{min-height:52px;background:var(--ink);color:#fffdf4;border:0;font-size:16px;font-weight:700;touch-action:manipulation;padding:12px}
+.receipt-pull:disabled{background:#e2e6db;color:#405b47}
+.receipt-pull:disabled:after{content:""}
+.flow,.chartlabel,.stat{font-size:14px}
+.stat small{font-size:13px}
+.chartbox canvas{height:clamp(158px,27svh,280px)}
+.choice-label{font-size:15px;font-weight:600;color:#e1e4da}
+.rate-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rate-controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:76px;padding:10px 5px;background:#343c35;border:1px solid #a5b3a2;color:#f8f5ed;font-size:15px;font-weight:650}
+.rate-controls button small{font-size:17px;font-family:ui-monospace,monospace;font-weight:400;color:#f1bd9e}
+.rate-controls button:disabled{opacity:.6;cursor:default}
+.text-action{align-self:center;width:auto;min-height:44px;border:0;background:none;color:#e1e4da;text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:9px}
+.case h3{font-size:20px}.case p{font-size:16px}.case a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.action{min-height:64px;font-size:17px;padding:14px 0}.action i{width:30px;height:30px;border:1.5px solid #73776d}
+.share{gap:10px}.share button{font-size:16px;min-height:50px;flex:1}
+.sources summary{font-size:15px;min-height:44px;display:list-item;padding:12px 0}
+.sources li{margin:8px 0}
+@media(max-width:360px){.scene{padding-inline:18px}.scene h2{font-size:29px}.receipt-wrap{padding-inline:0}.receipt{padding:16px 12px}.receipt-row strong{font-size:13px}.rate-controls{gap:5px}.rate-controls button{font-size:14px;padding-inline:3px}.case{grid-template-columns:44px minmax(0,1fr);gap:10px}.share{flex-direction:column}.share button{width:100%}}
+@media(prefers-reduced-motion:reduce){.art-cta{transition:none}}
 </style>
 </head>
 <body>
@@ -29,7 +69,7 @@
 <main>
 <section class="scene hero" id="start">
 <div class="kicker"><span>한 잔의 이야기</span><span>약 90초</span></div>
-<div class="art touchart" id="shadowArt" role="button" tabindex="0" aria-label="커피컵의 그림자 드러내기" aria-pressed="false">
+<button type="button" class="art touchart" id="shadowArt" aria-label="커피컵 뒤에 숨은 그림자 보기" aria-pressed="false">
 <svg viewBox="0 0 360 340" role="img" aria-label="커피컵 뒤로 공장과 운송수단의 그림자가 드러난다">
 <defs>
 <linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ded9cc"/><stop offset="1" stop-color="#f4f1e8"/></linearGradient>
@@ -53,11 +93,11 @@
 <rect x="58" y="100" width="131" height="16" rx="5" fill="#343731"/><path d="M69 100 L75 91 H171 L181 100" fill="#474a42"/>
 <text x="125" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#564939" letter-spacing="3">COFFEE</text>
 <circle id="shadowDot" cx="224" cy="254" r="11" stroke="#7a6652" stroke-width="1" fill="none"/><circle cx="224" cy="254" r="2" fill="#7a6652"/>
-</svg>
-</div>
+</svg><span class="art-cta" id="artCta"><span aria-hidden="true">◎</span> 그림자 눌러보기 <span aria-hidden="true">→</span></span>
+</button>
 <div class="hero-copy"><h1>이 커피 한 잔에<br>무엇이 숨어 있을까?</h1></div>
-<p class="hint" id="shadowHint" aria-live="polite"><span class="pulse"></span> 그림자를 터치해 보세요. 아래로 스크롤해도 이야기가 이어집니다.</p>
-<button class="arrow" data-next="receipt">그 안을 들여다보기</button>
+<p class="hint" id="shadowHint" aria-live="polite">커피 한 잔 뒤에 숨은 이야기를 살펴보세요.</p>
+<button class="arrow" data-next="receipt">다음 · 보이지 않는 비용</button>
 </section>
 <section class="scene" id="receipt">
 <div class="kicker"><span>01 / 비용</span><span>THE RECEIPT</span></div>
@@ -71,7 +111,7 @@
 <div class="receipt-hidden"><div><div class="receipt-row"><span>가공 · 운송 · 로스팅</span><strong>이동</strong></div></div></div>
 <div class="receipt-hidden"><div><div class="receipt-row"><span>제조 · 포장 · 폐기</span><strong>사용 이후</strong></div></div></div>
 </div>
-<button id="pull" class="receipt-pull" aria-label="숨은 영수증 항목 모두 펼치기">영수증 펼쳐 보기</button>
+<button id="pull" class="receipt-pull" aria-expanded="false" aria-controls="receiptParts" aria-label="숨은 영수증 항목 모두 펼치기">숨은 비용 펼쳐 보기</button>
 </div>
 </div>
 <p id="receiptMessage" class="interactive-caption" aria-live="polite">우리가 보는 것은 결제 금액뿐입니다. 종이 아래에는 다른 이야기가 있습니다.</p>
@@ -82,17 +122,15 @@
 <section class="scene dark" id="accum">
 <div class="kicker"><span>02 / 축적</span><span>THE TRACE</span></div>
 <h2>덜 배출해도,<br>계속 쌓일 수 있다.</h2>
-<p class="hint">시간을 오른쪽으로 밀어 보세요. 중간에 배출량을 바꾸면 이후 연도에만 적용됩니다.</p>
+<p>5년 동안 배출한 흔적이 남았습니다. 이제 앞으로의 5년을 선택해 보세요.</p>
 <div class="chartbox">
-<div class="stat"><span>누적 순 CO₂ 배출<br><small>교육용 가상 단위</small></span><strong id="total">0</strong></div>
+<div class="stat"><span>누적 순 CO₂ 배출<br><small>교육용 가상 단위</small></span><strong id="total">40</strong></div>
 <canvas id="particles" role="img" aria-label="누적 순배출량을 입자로 표현한 모형"></canvas>
-<div class="chartlabel"><span>배출의 흔적</span><span id="yearText">0년 경과</span></div>
+<div class="chartlabel"><span>배출의 흔적</span><span id="yearText">5년 경과</span></div>
 </div>
-<div class="rate-controls" aria-label="이후 연간 순배출 설정"><button data-rate="8" aria-pressed="true">그대로 +8</button><button data-rate="3" aria-pressed="false">감축 +3</button><button data-rate="0" aria-pressed="false">순배출 0</button></div>
-<label class="sr-only" for="year">경과 연도</label><input class="range" id="year" type="range" min="0" max="20" value="0" step="1" aria-valuetext="0년">
-<div class="chartlabel"><span>지금</span><span>20년 후</span></div><button id="resetModel" class="arrow" style="font-size:12px">모형 초기화</button>
-<p id="accumMessage" class="interactive-caption" aria-live="polite">오른쪽으로 밀어 시간의 흐름을 경험해 보세요.</p>
-<p class="hint">입자는 누적 인위적 순 CO₂ 배출의 개념 모형입니다. 실제 관측량이나 대기 중 농도는 아닙니다. <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/" target="_blank" rel="noopener">IPCC AR6 WGI D.1.1</a></p>
+<div class="choice-label">앞으로 5년간의 배출량을 선택하세요.</div><div class="rate-controls" aria-label="다음 5년간 연간 순배출 선택"><button data-rate="8"><span>그대로 배출</span><small>+40</small></button><button data-rate="3"><span>배출 줄이기</span><small>+15</small></button><button data-rate="0"><span>순배출 0</span><small>+0</small></button></div><button id="resetModel" class="text-action">↺ 모형 다시 시작</button>
+<p id="accumMessage" class="interactive-caption" aria-live="polite">이미 배출한 양은 남아 있습니다. 앞으로 더해질 양을 선택해 보세요.</p>
+<p class="hint">덜 배출해도 양수인 한 누적량은 늘어납니다. 순배출이 0이 되면 더 늘어나지 않습니다. 입자는 누적 인위적 순 CO₂ 배출의 개념 모형입니다. 실제 관측량이나 대기 중 농도는 아닙니다. <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/" target="_blank" rel="noopener">IPCC AR6 WGI D.1.1</a></p>
 <button class="arrow" data-next="world">이 흔적은 어떤 영향을 남길까</button>
 </section>
 <section class="scene dark" id="world">
@@ -135,21 +173,18 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 const moveTo=id=>document.getElementById(id).scrollIntoView({behavior:reduced?'instant':'smooth'});
 $$('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(b.closest('#start'))revealShadow(360);if(b.closest('#receipt'))openReceipt(3);moveTo(b.dataset.next)}));
 const art=$('#shadowArt'), shadow=$('#shadowReveal');let shown=235;
-function revealShadow(w){shown=Math.min(360,Math.max(shown,w));shadow.setAttribute('width',shown);if(shown>=330){art.setAttribute('aria-pressed','true');$('#shadowHint').textContent='한 잔의 뒤에는 생산과 운송의 흔적이 숨어 있습니다.';$('#shadowDot').setAttribute('opacity','0')}}
-art.addEventListener('pointerdown',e=>{revealShadow(Math.max(shown+90,(e.clientX-art.getBoundingClientRect().left)/art.clientWidth*360));});
-art.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){revealShadow((e.clientX-art.getBoundingClientRect().left)/art.clientWidth*360+70)}});
-art.addEventListener('click',()=>revealShadow(360));art.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();revealShadow(360)}});
+function revealShadow(w){shown=Math.min(360,Math.max(shown,w));shadow.setAttribute('width',shown);if(shown>=330){art.setAttribute('aria-pressed','true');$('#shadowHint').textContent='한 잔의 뒤에는 생산과 운송의 흔적이 숨어 있습니다.';$('#shadowDot').setAttribute('opacity','0');$('#artCta').innerHTML='<span aria-hidden="true">✓</span> 숨은 그림자를 발견했습니다';art.classList.add('discovered')}}
+art.addEventListener('click',()=>revealShadow(360));
 let opened=0, startY=null;const pull=$('#pull'),parts=$$('.receipt-hidden');
-function openReceipt(n){opened=Math.min(3,Math.max(opened,n));parts.forEach((p,i)=>p.classList.toggle('open',i<opened));pull.textContent=opened===3?'모든 항목을 펼쳤습니다':'다음 항목 펼치기';pull.disabled=opened===3;$('#receiptMessage').textContent=['우리가 보는 것은 결제 금액뿐입니다. 종이 아래에는 다른 이야기가 있습니다.','한 잔의 원료를 재배하는 과정에서도 에너지와 자원이 사용됩니다.','원료는 가공되고 이동합니다. 보이지 않는 과정은 소비 이전부터 시작됩니다.','가격표에 환경적 영향이 모두 드러나지는 않습니다. 이것이 우리가 놓치기 쉬운 전 과정입니다.'][opened]}
-pull.addEventListener('pointerdown',e=>{startY=e.clientY;pull.setPointerCapture(e.pointerId)});pull.addEventListener('pointermove',e=>{if(startY!==null&&e.clientY-startY>30){openReceipt(opened+1);startY=e.clientY}});pull.addEventListener('pointerup',()=>{startY=null});pull.addEventListener('pointercancel',()=>{startY=null});pull.addEventListener('click',()=>openReceipt(3));
-const canvas=$('#particles'),ctx=canvas.getContext('2d'),range=$('#year');let rate=8,year=0,history=[],drawn=0,anim=0;
+function openReceipt(n){opened=Math.min(3,Math.max(opened,n));parts.forEach((p,i)=>p.classList.toggle('open',i<opened));pull.textContent=opened===3?'✓ 숨은 비용을 확인했습니다':'숨은 비용 펼쳐 보기';pull.disabled=opened===3;pull.setAttribute('aria-expanded',String(opened===3));$('#receiptMessage').textContent=['우리가 보는 것은 결제 금액뿐입니다. 종이 아래에는 다른 이야기가 있습니다.','한 잔의 원료를 재배하는 과정에서도 에너지와 자원이 사용됩니다.','원료는 가공되고 이동합니다. 보이지 않는 과정은 소비 이전부터 시작됩니다.','가격표에 환경적 영향이 모두 드러나지는 않습니다. 이것이 우리가 놓치기 쉬운 전 과정입니다.'][opened]}
+pull.addEventListener('click',()=>openReceipt(3));
+const canvas=$('#particles'),ctx=canvas.getContext('2d');let rate=8,year=5,history=[8,8,8,8,8],drawn=40,anim=0;
 function total(){return history.slice(0,year).reduce((a,b)=>a+b,0)}
 function draw(){if(!ctx)return;const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(r.width*d)||canvas.height!==Math.round(r.height*d)){canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d)}ctx.setTransform(d,0,0,d,0,0);const w=r.width,h=r.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#717a7060';ctx.lineWidth=1;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke()}const n=Math.round(drawn);const cols=20, gap=Math.min(w/cols,h/9), x0=(w-cols*gap)/2;for(let i=0;i<n;i++){const col=(i*7)%cols,row=Math.floor(i/cols);const x=x0+col*gap+gap/2,y=h-(row+0.6)*gap;ctx.beginPath();ctx.arc(x,y,Math.max(2,gap*.23),0,Math.PI*2);ctx.fillStyle=i%8===0?'#e5a181':'#c9d4c7';ctx.fill()}canvas.setAttribute('aria-label','누적 순배출량 '+total()+' 가상 단위의 입자 모형')}
 function animate(){cancelAnimationFrame(anim);const target=total();if(reduced){drawn=target;draw();return}const begin=drawn,t0=performance.now();function frame(t){const p=Math.min(1,(t-t0)/450);drawn=begin+(target-begin)*(1-Math.pow(1-p,3));draw();if(p<1)anim=requestAnimationFrame(frame)}anim=requestAnimationFrame(frame)}
-function update(){ $('#total').textContent=total();$('#yearText').textContent=year+'년 경과';range.setAttribute('aria-valuetext',year+'년 경과');$('#accumMessage').textContent=year===0?'오른쪽으로 밀어 시간의 흐름을 경험해 보세요.':rate===0?'순배출을 0으로 바꾸면 이후에는 누적량이 더 늘지 않습니다. 이미 배출한 양이 즉시 사라지지는 않습니다.':rate===3?'속도를 늦췄습니다. 그러나 순배출이 양수인 동안 누적량은 계속 증가합니다.':'같은 양이 해마다 더해집니다. 배출을 줄이는 선택을 해보세요.';animate()}
-range.addEventListener('input',()=>{const y=Number(range.value);if(y>year){for(let i=year;i<y;i++)history[i]=rate}else{history=history.slice(0,y)}year=y;update()});
-$$('[data-rate]').forEach(b=>b.addEventListener('click',()=>{rate=Number(b.dataset.rate);$$('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()}));
-$('#resetModel').addEventListener('click',()=>{year=0;history=[];range.value=0;update()});
+function update(message){$('#total').textContent=total();$('#yearText').textContent=year+'년 경과';$('#accumMessage').textContent=message;$('[data-rate]').forEach(b=>b.disabled=year>=20);$('.choice-label').textContent=year>=20?'20년이 지났습니다. 다시 체험하거나 아래로 이어가세요.':'앞으로 5년간의 배출량을 선택하세요.';animate()}
+$('[data-rate]').forEach(b=>b.addEventListener('click',()=>{if(year>=20)return;rate=Number(b.dataset.rate);for(let i=0;i<5;i++)history.push(rate);year+=5;update(rate===0?'5년이 지났지만 새 흔적은 없습니다. 순배출이 0이면 누적 순배출량은 늘지 않습니다.':rate===3?'배출을 줄였습니다. 하지만 순배출이 양수인 동안은 계속 쌓입니다.':'5년 동안 40단위의 흔적이 더해졌습니다. 이번에는 배출을 줄여보세요.')}));
+$('#resetModel').addEventListener('click',()=>{year=5;history=[8,8,8,8,8];rate=8;update('이미 배출한 양은 남아 있습니다. 앞으로 더해질 양을 선택해 보세요.')});
 if('ResizeObserver'in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener('resize',draw);draw();
 $$('.action').forEach(b=>b.addEventListener('click',()=>{const selected=b.getAttribute('aria-pressed')==='true';$$('.action').forEach(a=>a.setAttribute('aria-pressed','false'));if(!selected)b.setAttribute('aria-pressed','true');$('#pledge').textContent=selected?'할 수 있는 행동을 하나 선택해 보세요. 선택은 저장하거나 전송하지 않습니다.':'다음 선택의 순간, 오늘의 경험을 떠올려 보세요.'}));
 $('#share').addEventListener('click',async()=>{const url=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:'보이지 않는 영수증',text:'당신의 평범한 하루에 남는 흔적. 90초의 체험.',url});return}if(navigator.clipboard){await navigator.clipboard.writeText(url);$('#shareStatus').textContent='링크를 복사했습니다.'}else{$('#shareStatus').textContent=url}}catch(e){if(e.name!=='AbortError')$('#shareStatus').textContent=url}});
